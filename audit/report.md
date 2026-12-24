@@ -1,14 +1,14 @@
 # Paper versus build
 
-**Score: 10/10** · 284593 checks, 0 left to fix · local build
+**Score: 10/10** · 284596 checks, 0 left to fix · local build
 
 | Board | Checks | Left | Score |
 | --- | --- | --- | --- |
-| Homepage 1440 | 102003 | 0 | 10 |
-| Homepage 768 | 48911 | 0 | 10 |
-| Homepage 390 | 27204 | 0 | 10 |
-| Island 390 | 8 | 0 | 10 |
+| Homepage 1440 | 102004 | 0 | 10 |
+| Homepage 768 | 48912 | 0 | 10 |
+| Homepage 390 | 27205 | 0 | 10 |
 | Island 1440 | 17 | 0 | 10 |
+| Island 390 | 8 | 0 | 10 |
 | Island 768 | 8 | 0 | 10 |
 | Heating menu | 6217 | 0 | 10 |
 | Cooling menu | 6218 | 0 | 10 |
@@ -31,6 +31,6 @@ Nothing.
 
 ## Not compared one to one
 
-- Homepage 390: 110 words or pictures sit past the edge of the swipe rows, closed answers or menus; Paper draws 77.
 - Homepage 1440: 82 words or pictures sit past the edge of the swipe rows, closed answers or menus; Paper draws 80.
+- Homepage 390: 110 words or pictures sit past the edge of the swipe rows, closed answers or menus; Paper draws 77.
 - Homepage 768: 84 words or pictures sit past the edge of the swipe rows, closed answers or menus; Paper draws 72.

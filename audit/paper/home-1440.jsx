@@ -477,7 +477,7 @@
           </span>
         </p>
         <p style={{ boxSizing: 'border-box', color: 'var(--color-white)', flexShrink: 0, fontFamily: '"Open Sans", system-ui', fontSize: '24px', fontWeight: 600, lineHeight: '34px', width: '520px' }}>
-          “We called at 5:30a.”
+          “We called at 5:30 a.m.”
         </p>
       </div>
       <div layer-name="6:00 a.m., in view" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '150px', position: 'relative' }}>

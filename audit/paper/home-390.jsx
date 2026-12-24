@@ -317,7 +317,7 @@
           </span>
         </p>
         <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 600, lineHeight: '25px' }}>
-          “We called at 5:30a.”
+          “We called at 5:30 a.m.”
         </p>
       </div>
       <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '150px', justifyContent: 'center', paddingLeft: '34px', paddingRight: '26px', position: 'relative' }}>
