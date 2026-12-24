@@ -1,0 +1,49 @@
+---
+import { img, PHONE, TEL, EMAIL, LIVE, estimateOptions } from '../data'
+const cols: { t: string; d?: boolean; l: [string, string, string?][] }[] = [
+  { t: 'Heating', l: [['Furnace repair', '#services'], ['Furnace installation', '#services'], ['Boilers', '#services'], ['Water heaters', '#services']] },
+  { t: 'Cooling', l: [['AC repair', '#services'], ['AC installation', '#services'], ['Ductless mini-splits', '#services', 'Mini-splits'], ['Rooftop units', '#services']] },
+  { t: 'Company', d: true, l: [['About us', `${LIVE}#about`], ['Our work', '#work'], ['Reviews', '#reviews'], ['Blog', `${LIVE}blog/`]] },
+]
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
+---
+<footer class="footer" data-form-zone>
+  <div class="foot-left">
+    <div class="foot-info">
+      <img src={img('logo.webp')} alt="Eco-Green Heating and Cooling" width="600" height="110" loading="lazy" />
+      <a class="foot-phone nm" href={TEL}>{PHONE}</a>
+      <address><p>Open 24 hours, every day</p><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p><p>222 S Prospect Ave, Ste 339<span class="nt-i">, </span><br class="t" />Park Ridge, IL 60068</p></address>
+    </div>
+    <div class="foot-cols">
+      {cols.map((c) => (
+        <div class:list={['foot-col', { 'foot-company': c.d }]}>
+          <h3><span class="nm">{c.t}</span><button class="m" type="button" aria-expanded="false" data-foot-group>{c.t}<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /><path class="plus-v" d="M10 3v14" /></svg></button></h3>
+          <div class="foot-links"><ul>{c.l.map(([t, h, s]) => <li><a href={h} {...ext(h)}>{s ? <Fragment><span class="nt-i">{t}</span><span class="t-i">{s}</span></Fragment> : t}</a></li>)}</ul></div>
+        </div>
+      ))}
+    </div>
+    <p class="copyright">© 2026 Eco-Green Heating & Cooling</p>
+  </div>
+  <form class="estimate" id="estimate" data-form novalidate>
+    <h2>Get a free estimate</h2>
+    <p>Tell us about your home. We’ll set up a free, no-obligation in-home visit.</p>
+    <label class="f"><span>Name</span><input name="name" autocomplete="name" required /></label>
+    <label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+    <label class="f f-wide"><span>Service address</span><input name="address" autocomplete="street-address" /></label>
+    <label class="f f-wide"><span><span class="nt-i">What would you like an estimate for?</span><span class="t-i">Estimate for</span></span>
+      <span class="select"><select name="for" data-blank-on-phone><option value="" hidden></option>{estimateOptions.map((o, i) => <option selected={i === 0}>{o}</option>)}</select><svg class="d" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke-width="1.6" /></svg></span></label>
+    <button class="btn btn-mint" type="submit">Request my free estimate</button>
+    <p class="form-note" role="status" data-note hidden></p>
+  </form>
+</footer>
+
+<div class="island" data-island>
+  <div class="island-card" id="island-card" data-island-card hidden>
+    <p>We answer 24/7</p>
+    <div><a class="btn btn-mint" href={TEL}>Call now</a><a class="btn btn-white" href="#book">Book a visit</a></div>
+  </div>
+  <button class="island-button" type="button" aria-expanded="false" aria-controls="island-card">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="handset" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#11F795" /><path class="waves" d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94" fill="none" stroke="#11F795" stroke-width="2" stroke-linecap="round" /></svg>
+    <span>Book a Call — 24/7</span>
+  </button>
+</div>

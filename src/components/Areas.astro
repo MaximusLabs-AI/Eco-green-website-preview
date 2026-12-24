@@ -1,0 +1,47 @@
+---
+import { img, faqs, MAPS } from '../data'
+const areas = [['Park Ridge', 'Home base, on South Prospect Avenue'], ['Chicago', 'Homes, condos, high-rises and commercial roofs'], ['Chicagoland', 'Homes and businesses in the surrounding suburbs']]
+const related = [['Snowmelt and radiant heat', 'Repair and replacement'], ['Crane services', 'For rooftop unit installs'], ['Commercial HVAC', 'Rooftop repair and replacement']]
+---
+<section class="areas" id="areas" data-once="map">
+  <div class="areas-copy">
+    <h2>Areas we serve</h2>
+    <ul>{areas.map(([n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
+    <a class="btn btn-white" href={MAPS} target="_blank" rel="noopener">Get directions</a>
+  </div>
+  <div class="map">
+    <picture><source media="(max-width: 767.98px)" srcset={img('map-phone.webp')} /><img src={img('map-wide.webp')} alt="Map of Park Ridge, Chicago and the suburbs around them" loading="lazy" /></picture>
+  </div>
+  <svg class="map-edge d" viewBox="0 0 760 760" aria-hidden="true"><path class="edge" d="M716 0H750L648 760H614Z" fill="#11F795" /><path d="M0 0H717L615 760H0Z" fill="#1A2228" /></svg>
+  <svg class="map-edge t" viewBox="0 0 430 620" aria-hidden="true"><path class="edge" d="M400 0H424L342 620H318Z" fill="#11F795" /><path d="M0 0H401L319 620H0Z" fill="#1A2228" /></svg>
+  <svg class="map-edge m" viewBox="0 0 390 80" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M0 0H390V16L0 76Z" fill="#11F795" /><path d="M0 0H390V2L0 60Z" fill="#1A2228" /></svg>
+</section>
+
+<section class="faq" id="faq" data-faq>
+  <div class="faq-side">
+    <h2 data-rise>Common questions</h2>
+    <div class="faq-tabs" role="tablist" aria-label="Question groups">
+      {faqs.map((g, i) => <button type="button" role="tab" id={`tab-${g.id}`} aria-controls={`faq-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span>{g.label}</span></button>)}
+    </div>
+  </div>
+  <div class="faq-lists">
+    {faqs.map((g, i) => (
+      <div role="tabpanel" id={`faq-${g.id}`} aria-labelledby={`tab-${g.id}`} class:list={['faq-list', { on: i === 0 }]}>
+        {g.list.map((f, n) => (
+          <details name={`faq-${g.id}`} open={n === 0} class:list={{ d: f.deskOnly }}>
+            <summary><h3>{f.q}</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /><path class="plus-v" d="M10 3v14" /></svg></summary>
+            <p>{f.a}{f.desk && <span class="d-i">{f.desk}</span>}</p>
+          </details>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="related">
+  <div class="related-pic nm" data-wipe><img src={img('related.webp')} alt="Snowmelt pipes laid before the concrete is poured" loading="lazy" /></div>
+  <div class="related-copy">
+    <h2>Related services</h2>
+    <ul>{related.map(([n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
+  </div>
+</section>

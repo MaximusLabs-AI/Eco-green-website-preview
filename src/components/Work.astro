@@ -1,0 +1,38 @@
+---
+import { img, PHONE, TEL } from '../data'
+const work = [
+  ['work-crane-lift.webp', 'Lifting a rooftop unit into place', '', 'A crane lifting a rooftop unit'],
+  ['work-condensers.webp', 'Condensers above the city', 'Above the city', 'Condensers on a roof with the Chicago skyline behind'],
+  ['work-rooftop.webp', 'Working on a rooftop unit', '', 'An open rooftop unit during a repair'],
+  ['work-van-crane.webp', 'The van on site while a crane sets up', '', 'The EcoGreen van beside a crane'],
+]
+const story = [
+  ['2:30 a.m.', '“Our furnace broke at 2:30 a.m.”'], ['5:30 a.m.', '“We called at 5:30a.”'],
+  ['6:00 a.m.', 'Eco-Green called, “many hours before either of the other two companies called back.”'],
+  ['Next day', '“They came that day and installed a new furnace the next day!”'],
+]
+---
+<section class="work" id="work">
+  <div class="work-head">
+    <h2 data-rise>On the job across Chicagoland</h2>
+    <div class="arrows arrows-soft d"><button type="button" data-prev="work" aria-label="Previous photo" disabled><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-next="work" aria-label="Next photo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+  </div>
+  <div class="strip swipe" data-swipe="work" tabindex="0" role="group" aria-label="Photos of our work">
+    {work.map(([pic, cap, tab, alt], i) => (
+      <figure class={`shot shot-${i + 1}`}><div data-wipe><img src={img(pic)} alt={alt} loading="lazy" /></div>
+        <figcaption>{tab ? <Fragment><span class="nt-i">{cap}</span><span class="t-i">{tab}</span></Fragment> : cap}</figcaption></figure>
+    ))}
+  </div>
+  <div class="swipe-bar swipe-bar-dark m" data-swipe-bar="work" style="--w:25.143%" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="story" id="emergency">
+  <h2 data-rise>No heat? No cooling? <br class="nm" />We answer 24/7.</h2>
+  <p class="story-source">One night in January 2026, told by Bret in a Google review.</p>
+  <ol data-story>
+    <li class="story-marker" aria-hidden="true" role="presentation"></li>
+    {story.map(([t, q], i) => <li class:list={['story-row', { on: i === 2 }]}><strong>{t}</strong><span>{q}</span></li>)}
+  </ol>
+  <ul class="promises d"><li>Nights, weekends and holidays</li><li>Updates before we arrive</li><li>Satisfaction guarantee</li></ul>
+  <a class="btn btn-white" href={TEL}>Call {PHONE}</a>
+</section>
