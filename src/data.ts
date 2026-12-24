@@ -63,6 +63,8 @@ export const items = list.map((i) => {
 export const helpOptions = ['No heat', 'No cooling', 'Furnace', 'Boiler and radiators', 'Water heater', 'AC', 'Mini-split', 'Rooftop unit', 'Thermostat', 'Something else']
 export const estimateOptions = ['Furnace', 'Boiler', 'Water heater', 'Central AC', 'Ductless mini-split', 'Rooftop unit', 'Something else']
 
+// five stars, 20.7 apart, in a 103.5 by 15 box
+export const STARS = 'M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z'
 export const reviews = [
   { big: '$150', sub: 'instead of $7,800', quote: ['“They replaced my capacitor and the furnace was back up and running.', ' … Highly recommend them if you’re looking for honest guys who know their stuff!', '”'],
     name: 'Ibrahim I.', rest: ' had been quoted a new furnace by another company', shortRest: '', who: 'Ibrahim', pic: 'standin-1.webp', small: 'standin-1-wide.webp' },

@@ -523,7 +523,7 @@
       </div>
     </div>
   </div>
-  <div layer-name="7 Customer reviews, awards line" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '44px', overflow: 'clip', paddingBlock: '112px', paddingLeft: '64px', width: '1440px' }}>
+  <div layer-name="7 Customer reviews, awards line" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSize: '12px', fontSynthesis: 'none', gap: '44px', lineHeight: '16px', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', paddingBlock: '112px', paddingLeft: '64px', WebkitFontSmoothing: 'antialiased', width: '1440px' }}>
     <div style={{ alignItems: 'end', boxSizing: 'border-box', display: 'flex', justifyContent: 'space-between', width: '1312px' }}>
       <h2 style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '64px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '68px' }}>
         What our customers say
@@ -557,6 +557,11 @@
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '40px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '44px' }}>
               instead of $7,800
             </p>
+            <div layer-name="Five stars" style={{ boxSizing: 'border-box', display: 'flex', paddingTop: '12px' }}>
+              <svg width="165.6" height="24" viewBox="0 0 103.5 15" xmlns="http://www.w3.org/2000/svg" style={{ width: '165.6px', height: '24px', flexShrink: '0', display: 'inline-block' }}>
+                <path d="M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z" fill="#E5A100" />
+              </svg>
+            </div>
           </div>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '20px', lineHeight: '31px' }}>
             “They replaced my capacitor and the furnace was back up and running. … Highly recommend them if you’re looking for honest guys who know their stuff!”
@@ -586,6 +591,11 @@
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '40px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '44px' }}>
               from the call to the door
             </p>
+            <div layer-name="Five stars" style={{ boxSizing: 'border-box', display: 'flex', paddingTop: '12px' }}>
+              <svg width="165.6" height="24" viewBox="0 0 103.5 15" xmlns="http://www.w3.org/2000/svg" style={{ width: '165.6px', height: '24px', flexShrink: '0', display: 'inline-block' }}>
+                <path d="M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z" fill="#E5A100" />
+              </svg>
+            </div>
           </div>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '20px', lineHeight: '31px' }}>
             “Danny was at our place within 90 minutes after calling, quickly figured out the problem, and got the heat back on.”
@@ -615,6 +625,11 @@
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '40px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '44px' }}>
               as a customer
             </p>
+            <div layer-name="Five stars" style={{ boxSizing: 'border-box', display: 'flex', paddingTop: '12px' }}>
+              <svg width="165.6" height="24" viewBox="0 0 103.5 15" xmlns="http://www.w3.org/2000/svg" style={{ width: '165.6px', height: '24px', flexShrink: '0', display: 'inline-block' }}>
+                <path d="M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z" fill="#E5A100" />
+              </svg>
+            </div>
           </div>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '20px', lineHeight: '31px' }}>
             “They are quick to respond and are fair in their pricing.”
@@ -877,8 +892,8 @@
       </div>
     </div>
   </div>
-  <div layer-name="11 Related services" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '460px', width: '1440px' }}>
-    <img style={{ backgroundImage: 'url(paper:6TWPGBPXMHHJBM53B8CDZBJX1Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '460px', width: '680px' }} />
+  <div layer-name="11 Related services" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexShrink: 0, fontSynthesis: 'none', height: '460px', MozOsxFontSmoothing: 'grayscale', overflowWrap: 'anywhere', WebkitFontSmoothing: 'antialiased', width: '1440px' }}>
+    <img layer-name="Yellow crane" style={{ backgroundImage: 'url(paper:5A1DR321Q7HKPQ4MZRV57AZ57N.jpg)', backgroundPosition: '50% 11%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '460px', width: '680px' }} />
     <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '18px', justifyContent: 'center', paddingLeft: '72px', paddingRight: '64px', width: '760px' }}>
       <h2 style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '24px', fontWeight: 700, lineHeight: '32px' }}>
         Related services
@@ -1042,7 +1057,7 @@
       </div>
     </div>
   </div>
-  <div layer-name="Floating island, fixed bottom right" style={{ alignItems: 'center', backgroundColor: 'var(--color-ink)', borderColor: '#46535D', borderRadius: '16px', borderStyle: 'solid', borderWidth: '1px', boxShadow: '#10161B47 0px 14px 32px', boxSizing: 'border-box', display: 'flex', gap: '14px', height: '64px', left: '1114px', paddingLeft: '20px', paddingRight: '24px', position: 'absolute', top: '1832px' }}>
+  <div layer-name="Floating island, fixed bottom right" style={{ alignItems: 'center', backgroundColor: 'var(--color-ink)', borderColor: '#46535D', borderRadius: '16px', borderStyle: 'solid', borderWidth: '1px', boxShadow: '#10161B47 0px 14px 32px', boxSizing: 'border-box', display: 'flex', gap: '14px', height: '64px', left: '1114px', paddingLeft: '20px', paddingRight: '24px', position: 'absolute', top: '2842px' }}>
     <svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" layer-name="Ringing phone" style={{ flexShrink: '0', display: 'inline-block', width: '26px', height: '26px' }}>
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#11F795" />
       <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94" fill="none" stroke="#11F795" strokeWidth="2" strokeLinecap="round" />

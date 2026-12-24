@@ -121,18 +121,20 @@ if (motion) {
   type Item = keyof typeof shapes.halo
   const house = $('[data-house]'); const rows = $$('[data-item-row]'); const list = $('[data-items]'); const below = $('[data-signs-phone]')
   const first: Record<string, Item> = { winter: 'furnace', summer: 'central' }
-  const zooms: Record<Item, number> = { furnace: 3.4, ductwork: 1.7, heater: 3.2, boiler: 2.4, thermostat: 5, minisplit: 2.9, central: 4, rooftop: 3 }
+  // the lit item keeps clear of the button above it and the card below it
+  const zooms: Record<Item, number> = { furnace: 2.85, ductwork: 1.21, heater: 2.9, boiler: 1.76, thermostat: 4.4, minisplit: 2.9, central: 3.5, rooftop: 3 }
   const phoneZooms: Record<Item, number> = { furnace: 1.85, ductwork: 0.9, heater: 1.9, boiler: 1.35, thermostat: 3, minisplit: 1.5, central: 2.2, rooftop: 1.9 }
-  let zoom = false
+  const cards = $$('[data-sign-card]')
+  let zoom = false; let lit = 0
   const camera = (id: Item) => {
     const [x, y, w, h] = shapes.halo[id]
     const cx = x + w / 2; const cy = y + h / 2; const at = size()
     // the exact framing drawn in Paper for the four items that have a board
-    const drawn: Partial<Record<Item, [number, number, number]>> = { furnace: [738, 730, 470], boiler: [983, 679, 460], central: [1143, 556, 470], minisplit: [1011, 352, 460] }
-    const [wx, wy, sy] = drawn[id] ?? [cx, cy, 465]
+    const drawn: Partial<Record<Item, [number, number]>> = { furnace: [738, 730], boiler: [983, 679], central: [1143, 556], minisplit: [1011, 352] }
+    const [wx, wy] = drawn[id] ?? [cx, cy]
     if (at === 'phone') { const z = phoneZooms[id]; return `translate(${195 - z * wx}px, ${200 - z * (id === 'furnace' ? 728 : wy)}px) scale(${z})` }
-    if (at === 'tablet') { const z = zooms[id] * 0.62; return `translate(${562 - z * wx}px, ${400 - z * wy}px) scale(${z})` }
-    const z = zooms[id]; return `translate(${1000 - z * wx}px, ${sy - z * wy}px) scale(${z})`
+    if (at === 'tablet') { const z = zooms[id] * 0.6; return `translate(${550 - z * wx}px, ${264 - z * wy}px) scale(${z})` }
+    const z = zooms[id]; return `translate(${988 - z * wx}px, ${364 - z * wy}px) scale(${z})`
   }
   const paint = () => {
     const id = house.dataset.item as Item
@@ -142,18 +144,23 @@ if (motion) {
     rows.forEach((r) => { r.classList.toggle('on', r === row); $('button', r).setAttribute('aria-expanded', String(r === row && zoom)) })
     $$('[data-outline]', house).forEach((p) => p.setAttribute('d', row.dataset.outlinePath!))
     if (zoom) $$('[data-spot-clip],[data-spot-line]', house).forEach((p) => p.setAttribute('d', row.dataset.spot!))
+    cards.forEach((c) => c.classList.toggle('on', c.dataset.signCard === id))
     below.hidden = !zoom
     if (zoom) {
-      const book = $<HTMLAnchorElement>('.signs .btn', row)
-      below.replaceChildren(...$$('.signs p', row).map((p) => p.cloneNode(true)))
-      const box = document.createElement('div'); const go = book.cloneNode(true) as HTMLElement; go.classList.add('btn-mint')
+      const card = cards.find((c) => c.dataset.signCard === id)!
+      below.replaceChildren(...$$('li', card).map((l) => { const p = document.createElement('p'); p.textContent = l.textContent; return p }))
+      const box = document.createElement('div'); const go = $('.btn', card).cloneNode(true) as HTMLElement
       const back = document.createElement('button'); back.type = 'button'; back.className = 'btn btn-white'; back.textContent = 'Back to the whole home'; back.addEventListener('click', out)
       box.append(go, back); below.append(box)
     }
-    restartSnow()
+    lit = performance.now()
+    if (!motion) restartSnow()
   }
   const slide = (row: HTMLElement) => { if (phone.matches) list.scrollTo({ left: row.offsetLeft - 20, behavior: motion ? 'smooth' : 'auto' }) }
-  const into = (id: string) => { house.dataset.item = id; zoom = true; paint(); slide(rows.find((r) => r.dataset.itemRow === id)!) }
+  const into = (id: string) => { house.dataset.item = id; zoom = true; paint(); slide(rows.find((r) => r.dataset.itemRow === id)!)
+    // the card sits at the bottom of the section: bring it into view on short screens
+    if (!phone.matches) $('.cards').scrollIntoView({ block: 'nearest', behavior: motion ? 'smooth' : 'auto' })
+  }
   function out() { if (zoom) { zoom = false; paint() } }
   rows.forEach((r) => {
     const id = r.dataset.itemRow!
@@ -161,9 +168,8 @@ if (motion) {
   })
   $$('[data-hit]').forEach((h) => {
     h.addEventListener('click', () => into(h.dataset.hit!))
-    h.addEventListener('pointerenter', (e) => { if (!zoom && (e as PointerEvent).pointerType === 'mouse') { house.dataset.item = h.dataset.hit!; paint() } })
   })
-  $('[data-zoom-out]').addEventListener('click', () => { const id = house.dataset.item; out(); $(`[data-item-row="${id}"] button`).focus({ preventScroll: true }) })
+  $('[data-zoom-out]').addEventListener('click', (e) => { const id = house.dataset.item; out(); if (!e.detail) $(`[data-item-row="${id}"] button`).focus({ preventScroll: true }) })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') out() })
   // on phones the row starts with the season's first item, as in the design
   const order = () => {
@@ -187,31 +193,33 @@ if (motion) {
   }
   const phoneZoom = [[372, 40, 3], [330, 70, 2.2], [10, 120, 2.4], [360, 150, 2.6], [8, 230, 2], [376, 700, 2.6], [330, 760, 2.2], [350, 820, 3], [10, 800, 2.4], [300, 730, 2], [6, 900, 3], [378, 930, 2.2]]
   type Sheet = { kind: string; el: HTMLCanvasElement; ctx: CanvasRenderingContext2D; w: number; h: number; list: { x: number; y: number; r: number; o: number; v: number; s: number }[] }
-  let sheets: Sheet[] = []; let running = false; let started = 0; let visible = false
+  let sheets: Sheet[] = []; let running = false; let clock = 0; let last = 0; let visible = false
   function restartSnow() {
     const at = size(); const set = flakes[at]; const stage = $('[data-scene]')
     const W = house.clientWidth
     sheets = $$<HTMLCanvasElement>('[data-snow]').map((el) => {
       const kind = el.dataset.snow!; const over = kind === 'panel'
-      const w = W; const h = over ? house.offsetHeight : (at === 'phone' ? (zoom ? 380 : 560) : stage.clientHeight)
+      const w = W; const h = over ? (motion && at === 'phone' ? 1100 : house.offsetHeight) : (at === 'phone' ? (zoom && !motion ? 380 : 560) : stage.clientHeight)
       const dpr = Math.min(2, devicePixelRatio || 1)
       el.width = w * dpr; el.height = h * dpr; el.style.width = `${w}px`; el.style.height = `${h}px`
       const ctx = el.getContext('2d')!; ctx.scale(dpr, dpr); ctx.fillStyle = '#fff'
-      const raw = (over ? (at === 'phone' && zoom ? phoneZoom : panel[at]) : kind === 'back' ? (zoom ? set.zoomBack : set.back) : zoom ? set.zoomFront : set.front) as number[][]
+      const near = zoom && !motion // with motion the same snow keeps falling through every zoom
+      const raw = (over ? (at === 'phone' && (near || motion) ? phoneZoom : panel[at]) : kind === 'back' ? (near ? set.zoomBack : set.back) : near ? set.zoomFront : set.front) as number[][]
       const shift = Math.max(0, (W - set.w) / 2)
       const spread = over ? 1 : W / set.w
       return { kind, el, ctx, w, h, list: raw.map(([x, y, r, o], i) => ({ x: over ? x + (at === 'desktop' ? shift : 0) : x * spread, y, r, o: o ?? 0.7, v: h / (8 + ((i * 7) % 13) / 2), s: i })) }
     })
-    draw(0)
-    started = 0
+    draw(clock)
     if (motion && visible && house.dataset.season === 'winter') run()
   }
   // snow falls behind the item that is lit, never over it
   function hideOverItem(ctx: CanvasRenderingContext2D) {
+    const shown = motion ? Math.min(1, Math.max(0, (performance.now() - lit - 350) / 350)) : 1
+    if (!shown) return
     const id = house.dataset.item as Item; const [, tx, ty, z] = camera(id).match(/translate\(([-\d.]+)px, ([-\d.]+)px\) scale\(([\d.]+)\)/)!.map(Number)
     const at = size(); const side = at === 'desktop' ? (house.clientWidth - 1440) / 2 : at === 'phone' ? (house.clientWidth - 390) / 2 : (house.clientWidth - 768) * 0.7
     const path = new Path2D(rows.find((r) => r.dataset.itemRow === id)!.dataset.spot!)
-    ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'
+    ctx.save(); ctx.globalAlpha = shown; ctx.globalCompositeOperation = 'destination-out'
     ctx.translate(tx + side, ty); ctx.scale(z, z); ctx.lineWidth = 3; ctx.fill(path); ctx.stroke(path); ctx.restore()
   }
   function draw(t: number) {
@@ -229,9 +237,10 @@ if (motion) {
     if (running) return
     running = true
     const tick = (now: number) => {
-      if (!visible || house.dataset.season !== 'winter' || document.hidden) { running = false; started = 0; return }
-      if (!started) started = now
-      draw((now - started) / 1000)
+      if (!visible || house.dataset.season !== 'winter' || document.hidden) { running = false; last = 0; return }
+      if (last) clock += Math.min(0.1, (now - last) / 1000)
+      last = now
+      draw(clock)
       requestAnimationFrame(tick)
     }
     requestAnimationFrame(tick)
@@ -239,16 +248,16 @@ if (motion) {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (motion && visible && house.dataset.season === 'winter') run() }).observe(house)
   document.addEventListener('visibilitychange', () => { if (motion && visible && house.dataset.season === 'winter') run() })
   let width = innerWidth
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; order(); paint() } })
-  order(); paint()
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; order(); paint(); if (motion) restartSnow() } })
+  order(); paint(); restartSnow()
 }
 
 /* ---- service panels on desktop ---- */
 {
   const panels = $$('.panel')
-  panels.forEach((p) => $('.panel-bar', p).addEventListener('click', () => {
+  panels.forEach((p) => $('.panel-bar', p).addEventListener('click', (e) => {
     panels.forEach((o) => o.classList.toggle('open', o === p))
-    $<HTMLAnchorElement>('.panel-body .btn', p).focus({ preventScroll: true })
+    if (!e.detail) $<HTMLAnchorElement>('.panel-body .btn', p).focus({ preventScroll: true })
   }))
 }
 
@@ -364,9 +373,10 @@ document.addEventListener('click', (e) => {
     if (on) setTimeout(ring, 300); else toggle(false)
   }
   island.classList.add('hide')
-  new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.bottom < 0; update() }).observe($('.hero'))
+  // from the third section on, never over the house
+  new IntersectionObserver(([e]) => { past = e.isIntersecting || e.boundingClientRect.top < 0; update() }, { rootMargin: '0px 0px -50% 0px' }).observe($('.services'))
   const zones = new IntersectionObserver((list) => { for (const e of list) e.isIntersecting ? covered.add(e.target) : covered.delete(e.target); update() })
-  $$('[data-form-zone],[data-signs-phone]').forEach((z) => zones.observe(z))
+  $$('[data-form-zone]').forEach((z) => zones.observe(z))
   button.addEventListener('click', () => toggle(card.hidden))
   button.addEventListener('pointerenter', ring)
   button.addEventListener('animationend', () => button.classList.remove('ring'))

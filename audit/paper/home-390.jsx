@@ -202,7 +202,7 @@
       </p>
     </div>
   </div>
-  <div layer-name="4 Services, swipe cards" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', overflow: 'clip', paddingBlock: '64px', paddingInline: '20px', width: '390px' }}>
+  <div layer-name="4 Services, swipe cards" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSynthesis: 'none', gap: '24px', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', paddingBlock: '64px', paddingInline: '20px', WebkitFontSmoothing: 'antialiased', width: '390px' }}>
     <h2 style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
       Repair it, replace it or keep it running
     </h2>
@@ -230,7 +230,7 @@
             Replace
           </h3>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-muted)', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
-            New equipment sized for your space.
+            We help you choose the right system, size it to your home and install it.
           </p>
           <p style={{ boxSizing: 'border-box', paddingTop: '6px' }}>
             <span style={{ boxSizing: 'border-box', color: 'var(--color-green)', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 700, lineHeight: '25px' }}>
@@ -350,14 +350,14 @@
       </p>
     </div>
   </div>
-  <div layer-name="8 Customer reviews, swipe or tap" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '28px', overflow: 'clip', paddingBlock: '64px', paddingLeft: '20px', width: '390px' }}>
+  <div layer-name="8 Customer reviews, swipe or tap" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSize: '12px', fontSynthesis: 'none', gap: '28px', lineHeight: '16px', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', paddingBlock: '64px', paddingLeft: '20px', WebkitFontSmoothing: 'antialiased', width: '390px' }}>
     <h2 style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px', width: '350px' }}>
       What our customers say
     </h2>
     <div style={{ boxSizing: 'border-box', display: 'flex', gap: '12px' }}>
-      <div style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', width: '312px' }}>
+      <div style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '576px', width: '312px' }}>
         <img style={{ backgroundImage: 'url(paper:2NAKZKCM9G3EH0TK5Q5T4RHMRT.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '200px', width: '312px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '12px', height: '330px', justifyContent: 'space-between', padding: '20px' }}>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '12px', height: '376px', justifyContent: 'space-between', padding: '20px' }}>
           <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '68px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '70px', whiteSpace: 'pre' }}>
               $150
@@ -365,6 +365,11 @@
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '26px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '30px' }}>
               instead of $7,800
             </p>
+            <div layer-name="Five stars" style={{ boxSizing: 'border-box', display: 'flex', paddingTop: '10px' }}>
+              <svg width="124.2" height="18" viewBox="0 0 103.5 15" xmlns="http://www.w3.org/2000/svg" style={{ width: '124.2px', height: '18px', flexShrink: '0', display: 'inline-block' }}>
+                <path d="M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z" fill="#E5A100" />
+              </svg>
+            </div>
           </div>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
             “They replaced my capacitor and the furnace was back up and running.”
@@ -379,9 +384,9 @@
           </div>
         </div>
       </div>
-      <div style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', width: '312px' }}>
+      <div style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '576px', width: '312px' }}>
         <img layer-name="Stand-in person 2" style={{ backgroundImage: 'url(paper:3P4MADPCGH02VPWZAC6C5CJE3F.jpg)', backgroundPosition: '50% 20%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '200px', objectPosition: '50% 30%', width: '312px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '12px', height: '330px', justifyContent: 'space-between', padding: '20px' }}>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '12px', height: '376px', justifyContent: 'space-between', padding: '20px' }}>
           <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '68px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '70px', whiteSpace: 'pre' }}>
               90 min
@@ -389,6 +394,11 @@
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '26px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '30px' }}>
               from the call to the door
             </p>
+            <div layer-name="Five stars" style={{ boxSizing: 'border-box', display: 'flex', paddingTop: '10px' }}>
+              <svg width="124.2" height="18" viewBox="0 0 103.5 15" xmlns="http://www.w3.org/2000/svg" style={{ width: '124.2px', height: '18px', flexShrink: '0', display: 'inline-block' }}>
+                <path d="M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z" fill="#E5A100" />
+              </svg>
+            </div>
           </div>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
             “Danny was at our place within 90 minutes after calling, quickly figured out the problem, and got the heat back on.”
@@ -403,9 +413,9 @@
           </div>
         </div>
       </div>
-      <div style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', width: '312px' }}>
+      <div style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '576px', width: '312px' }}>
         <img layer-name="Stand-in person 3" style={{ backgroundImage: 'url(paper:4DNT5J9JBTGZREASK33HGK5ZX8.jpg)', backgroundPosition: '55% 20%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '200px', objectPosition: '50% 80%', width: '312px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '12px', height: '330px', justifyContent: 'space-between', padding: '20px' }}>
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '12px', height: '376px', justifyContent: 'space-between', padding: '20px' }}>
           <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '68px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '70px', whiteSpace: 'pre' }}>
               2+ years
@@ -413,6 +423,11 @@
             <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '26px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '30px' }}>
               as a customer
             </p>
+            <div layer-name="Five stars" style={{ boxSizing: 'border-box', display: 'flex', paddingTop: '10px' }}>
+              <svg width="124.2" height="18" viewBox="0 0 103.5 15" xmlns="http://www.w3.org/2000/svg" style={{ width: '124.2px', height: '18px', flexShrink: '0', display: 'inline-block' }}>
+                <path d="M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z" fill="#E5A100" />
+              </svg>
+            </div>
           </div>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
             “They are quick to respond and are fair in their pricing.”

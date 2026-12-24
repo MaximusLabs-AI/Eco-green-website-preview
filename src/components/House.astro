@@ -44,13 +44,18 @@ const outline = (id: string) => items.find((i) => i.id === id)!.outline
     {items.map((i) => (
       <li data-item-row={i.id} data-spot={i.spot} data-outline-path={i.outline} class:list={{ on: i.id === 'furnace' }} style={`--mark:${i.mark}px`}>
         <button type="button" aria-expanded="false"><span>{i.name}</span></button>
-        <div class="signs"><div>
-          {i.signs.map((s) => <p>{s}</p>)}
-          <a class="btn" href="#book" data-help={i.name}>{i.book}</a>
-        </div></div>
       </li>
     ))}
   </ul>
+  <div class="cards nm">
+    {items.map((i) => (
+      <article class="sign-card" data-sign-card={i.id}>
+        <h3>{i.name}</h3>
+        <ul>{i.signs.map((s) => <li>{s}</li>)}</ul>
+        <a class="btn btn-mint" href="#book" data-help={i.name}>{i.book}</a>
+      </article>
+    ))}
+  </div>
   <div class="signs-phone m" data-signs-phone hidden></div>
   <button class="btn zoom-out nm" type="button" data-zoom-out>Back to the whole home</button>
 </section>

@@ -23,6 +23,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: l
 :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); border-radius: 4px; }
 section { position: relative; overflow: clip; scroll-margin-top: 0; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--white); padding: 12px 18px; border-radius: 8px; font-weight: 700; }
+.items button:focus-visible { box-shadow: none; border-radius: 2px; }
 .skip:focus { top: 8px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: 700; white-space: nowrap; text-align: center; transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease); }
@@ -117,14 +118,13 @@ canvas.layer { left: 0; pointer-events: none; }
 .items button::before { content: ""; position: absolute; left: var(--ml, -4px); top: var(--mt, 0); width: var(--mw); height: var(--mh, 100%); background: var(--mint); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); transform: scaleX(0); transform-origin: 0 50%; transition: transform 220ms var(--ease); }
 .items .on button::before { transform: none; }
 .items .on button { color: var(--ink); }
-.signs { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 500ms var(--ease), opacity 250ms, visibility 0s 500ms; }
-.signs > div { min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.signs p { color: var(--st); font-size: 16px; line-height: 24px; }
-.signs p:first-child { margin-top: 10px; }
-.signs .btn { height: 50px; padding: 0 22px; margin: 10px 0 12px; font-size: 16px; line-height: 24px; }
-.house .signs .btn, .zoom-out { background: var(--white); color: var(--ink); }
-.house[data-season="summer"] .signs .btn, .house[data-season="summer"] .zoom-out { background: var(--ink); color: var(--white); }
-[data-zoom="true"] .on .signs { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 500ms var(--ease), opacity 250ms 700ms, visibility 0s; }
+.cards { position: absolute; z-index: 2; }
+.sign-card { position: absolute; right: 0; bottom: 0; background: var(--white); color: var(--ink); border: 1px solid var(--rule); border-radius: 16px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 200ms, transform 200ms var(--ease), visibility 0s 200ms; }
+.sign-card li { color: #46545e; font-size: 16px; line-height: 24px; }
+.sign-card .btn { height: 50px; padding: 0 22px; font-size: 16px; line-height: 24px; }
+[data-zoom="true"] .sign-card.on { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms 450ms, transform 250ms 450ms var(--ease), visibility 0s 450ms; }
+.zoom-out { background: var(--white); color: var(--ink); }
+.house[data-season="summer"] .zoom-out { background: var(--ink); color: var(--white); }
 .zoom-out { position: absolute; right: var(--gut); top: 56px; height: 50px; padding: 0 22px; font-size: 16px; line-height: 24px; opacity: 0; visibility: hidden; transition: opacity 250ms, visibility 0s 250ms, transform 200ms var(--ease); }
 [data-zoom="true"] .zoom-out { opacity: 1; visibility: visible; transition: opacity 250ms 700ms, visibility 0s, transform 200ms var(--ease); }
 
@@ -165,6 +165,7 @@ canvas.layer { left: 0; pointer-events: none; }
 .review-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-width: 0; }
 .review h3 span { letter-spacing: -0.01em; }
 .review h3 { display: flex; flex-direction: column; }
+.five { display: block; }
 .review .big { white-space: nowrap; font-variant-numeric: lining-nums; }
 .standin { color: var(--muted); }
 .review-2 img { object-position: 50% 20%; }
@@ -209,6 +210,7 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
 .faq details[open]::details-content { block-size: auto; }
 
 .related { background: var(--soft); }
+.related-pic img { object-position: 50% 11%; }
 .related-copy li { border-top: 1px solid var(--rule); }
 .related-copy p { color: var(--muted); }
 .footer { background: var(--slate); color: var(--white); }
@@ -343,10 +345,13 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .house-panel { z-index: 1; left: calc(50% - 720px); width: 600px; height: 900px; }
   .house-snow { z-index: 1; left: 0; width: 100%; height: 100%; }
   .items li { --mw: var(--mark); }
-  .items { position: absolute; z-index: 2; left: var(--gut); top: 306px; width: 400px; display: flex; flex-direction: column; gap: 16px; transition: gap 500ms var(--ease); }
-  [data-zoom="true"] .items { gap: 4px; }
+  .items { position: absolute; z-index: 2; left: var(--gut); top: 306px; width: 400px; display: flex; flex-direction: column; gap: 16px; }
   .items button { height: 42px; font-size: 24px; line-height: 28px; }
-  .items .on button { padding-left: 16px; }
+  .items .on button { padding-left: 16px; width: calc(var(--mw) - 4px); }
+  .cards { right: var(--gut); bottom: 56px; width: 776px; }
+  .sign-card { width: 776px; padding: 28px 32px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 24px; }
+  .sign-card h3 { font-size: 32px; line-height: 36px; padding-top: 5px; }
+  .sign-card ul { grid-row: 2; grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
   .items button:hover { padding-left: 8px; } .items .on button:hover { padding-left: 16px; }
   .zoom-out { z-index: 2; }
 
@@ -414,6 +419,7 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .review h3 { gap: 4px; }
   .review .big { font-size: 136px; line-height: 132px; }
   .review .sub { font-size: 40px; line-height: 44px; }
+  .five { width: 165.6px; height: 24px; margin-top: 16px; }
   .review blockquote { font-size: 20px; line-height: 31px; }
   .who { display: flex; flex-direction: column; gap: 2px; font-size: 17px; line-height: 26px; }
   .standin { font-size: 15px; line-height: 23px; }
@@ -534,9 +540,11 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .items { position: absolute; z-index: 2; left: 40px; top: 263px; width: 250px; display: flex; flex-direction: column; }
   .items li { margin-bottom: 8px; --mw: calc(var(--mark) - 14px); }
   .items button { height: 44px; font-size: 22px; line-height: 26px; --mt: 2px; --mh: 40px; }
-  .items .on button { padding-left: 14px; }
-  .items li { max-height: 460px; transition: max-height 500ms var(--ease), opacity 250ms, margin 500ms var(--ease); }
-  [data-zoom="true"] .items li:not(.on) { max-height: 0; margin: 0; opacity: 0; overflow: hidden; visibility: hidden; }
+  .items .on button { padding-left: 14px; width: calc(var(--mw) - 4px); }
+  .cards { right: 40px; bottom: 48px; width: 388px; }
+  .sign-card { width: 388px; padding: 22px 24px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .sign-card h3 { font-size: 28px; line-height: 32px; padding-top: 4px; }
+  .sign-card ul { display: flex; flex-direction: column; gap: 4px; }
   .zoom-out { z-index: 2; right: 40px; top: 48px; }
 
   .services, .work, .story, .pricing, .faq { padding: 84px 40px; }
@@ -580,11 +588,12 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .reviews .arrows button { width: 56px; height: 56px; }
   .reviews .arrows svg { width: 22px; height: 22px; }
   .review-row { grid-area: r; gap: 20px; padding: 0 40px; }
-  .review { width: 640px; height: 420px; }
+  .review { width: 640px; height: 440px; }
   .review-pic { width: 270px; }
   .review-body { padding: 30px; }
   .review .big { font-size: 92px; line-height: 92px; }
   .review .sub { font-size: 30px; line-height: 34px; }
+  .five { width: 138px; height: 20px; margin-top: 12px; }
   .review blockquote { font-size: 17px; line-height: 26px; }
   .who { line-height: 25px; }
   .standin { font-size: 15px; line-height: 23px; }
@@ -698,7 +707,6 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .items li { flex: none; --mw: calc(var(--mark) - 4px); }
   .items button { height: 42px; font-size: 24px; line-height: 28px; --ml: 0; }
   .items .on button { padding-left: 16px; width: var(--mw); }
-  .items .signs { display: none; }
   .signs-phone { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 48px; animation: fade 250ms 500ms backwards; }
   .signs-phone p { color: var(--st); font-size: 16px; line-height: 25px; }
   .signs-phone div { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
@@ -748,9 +756,10 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .review-row { grid-area: r; gap: 12px; padding: 0 20px; scroll-snap-type: x mandatory; scroll-padding: 20px; }
   .review { width: min(312px, 84vw); flex-direction: column; scroll-snap-align: start; }
   .review-pic { height: 200px; }
-  .review-body { min-height: 330px; padding: 20px; gap: 12px; }
+  .review-body { min-height: 376px; padding: 20px; gap: 12px; }
   .review .big { font-size: 68px; line-height: 70px; }
   .review .sub { font-size: 26px; line-height: 30px; }
+  .five { width: 124.2px; height: 18px; margin-top: 10px; }
   .review blockquote, .who { line-height: 25px; }
   .standin { font-size: 15px; line-height: 23px; }
   .review-pos { grid-area: p; align-items: center; gap: 6px; margin-left: 20px; }
@@ -812,7 +821,7 @@ details[open] .plus-v, .pm-group.open .plus-v, .foot-col.open .plus-v { transfor
   .island-button { height: 56px; padding: 0 18px 0 16px; gap: 10px; border-radius: 14px; font-size: 17px; line-height: 24px; box-shadow: 0 10px 24px #10161b47; }
   .island-button svg { width: 24px; height: 24px; }
 }
-@media (min-width: 380px) and (max-width: 767.98px) { .review-body { flex: none; height: 330px; } }
+@media (min-width: 380px) and (max-width: 767.98px) { .review-body { flex: none; height: 376px; } }
 @media (max-width: 379.98px) { .pricing li { grid-template-columns: minmax(0, 1fr) auto; } }
 @media (max-width: 359.98px) {
   .hero h1 { font-size: 38px; line-height: 42px; }

@@ -117,16 +117,18 @@ function compare(board, paper, build, log) {
 // shorter than its own code measures). So each section is lined up first (3px at most), every 12px square may sit 1px off (2px sideways, letters),
 // and colours are averaged over 3px cells. Exact places are the job of the word, picture and section checks above.
 const B = 12; const LIMIT = 17 // of 255; letter smoothing alone reaches 16 on words that sit in exactly the same place
-const NEAR = [-2, -1, 0, 1, 2].flatMap((u) => [-1, 0, 1].map((v) => [u, v])).sort((a, b) => Math.hypot(...a) - Math.hypot(...b))
+// Phone sections start on fractions of a pixel, which Paper and Chrome round differently, so half-pixel steps inside that same 1px are tried last.
+const NEAR = [-2, -1, 0, 1, 2].flatMap((u) => [-1, 0, 1].map((v) => [u, v])).sort((a, b) => Math.hypot(...a) - Math.hypot(...b)).concat([[0, 0.5], [0, -0.5]])
 // A square counts as the same when it matches Paper's export, or Paper's own code drawn by the same browser as the build
 // (own: a picture of audit/paper/*.jsx), which rules out differences that come only from Paper's exporter.
 function pixels(board, a, b, areas, masks, sectionAt, log, own) {
   // a is Paper, b the build: {png, dx, dy} offsets into each picture; areas: [x, y, w, h] on the board
+  const px = (A, x, y, c) => A.png.data[((y + A.dy) * A.png.width + x + A.dx) * 4 + c] ?? 0
   const diff = (x, y, sx, sy, step = 1, A = a) => {
     let s = 0; let n = 0
     for (let j = 0; j < B; j += 3) for (let i = 0; i < B; i += 3) for (let c = 0; c < 3; c++) {
       let d = 0
-      for (let v = 0; v < 3; v += step) for (let u = 0; u < 3; u += step) d += (A.png.data[((y + j + v + A.dy + sy) * A.png.width + x + i + u + A.dx + sx) * 4 + c] ?? 0) - (b.png.data[((y + j + v + b.dy) * b.png.width + x + i + u + b.dx) * 4 + c] ?? 0)
+      for (let v = 0; v < 3; v += step) for (let u = 0; u < 3; u += step) d += (px(A, x + i + u + sx, y + j + v + Math.floor(sy), c) + px(A, x + i + u + sx, y + j + v + Math.ceil(sy), c)) / 2 - (b.png.data[((y + j + v + b.dy) * b.png.width + x + i + u + b.dx) * 4 + c] ?? 0)
       s += Math.abs(d) / (step === 1 ? 9 : 4); n++
     }
     return s / n
@@ -188,7 +190,7 @@ async function home(w, vh) {
   // the island: same words, size and distance from the right edge
   const it = run(`Island ${w}`)
   const pi = await pp.evaluate(measure, ['[layer-name^="Floating island"]', null])
-  await p.evaluate(() => { document.querySelector('.house').scrollIntoView(); scrollBy(0, 400) }); await p.waitForTimeout(250)
+  await p.evaluate(() => { document.querySelector('.services').scrollIntoView(); scrollBy(0, 100) }); await p.waitForTimeout(250)
   const bi = await p.evaluate(measure, ['.island-button', null]); it.add(compare(`Island ${w}`, pi, bi, it.log))
   const right = await p.evaluate(() => innerWidth - document.querySelector('.island-button').getBoundingClientRect().right)
   it.add(3); if (Math.abs(pi.w - bi.w) > TOL || Math.abs(pi.h - bi.h) > TOL) it.log(`Island ${w}`, 'Different', `size ${bi.w.toFixed(1)} by ${bi.h}, Paper has ${pi.w.toFixed(1)} by ${pi.h}`)
@@ -230,7 +232,7 @@ async function house(file, w, season, item, words) {
   await p.evaluate(() => { document.activeElement.blur(); const y = document.querySelector('.house').offsetTop; scrollTo(0, y); const s = document.createElement('style'); s.textContent = '.island{display:none!important}'; document.head.append(s) }); await p.mouse.move(2, 2)
   const build = await p.evaluate(measure, ['.house', '.skip,.scene'])
   let own
-  const drawn = { 'house-summer': 'summer-home', 'house-boiler': 'winter-boiler', 'house-mini-split': 'summer-mini-split' }[file]
+  const drawn = { 'house-summer': 'summer-home' }[file]
   if (drawn) own = PNG.sync.read(readFileSync(join(HERE, 'paper/img', drawn + '.png'))) // the house picture placed on that board
   if (words) { const [paper, pp] = await paperData(w, file); t.add(compare(name, paper, build, t.log) + 1); if (Math.abs(paper.h - build.h) > 0.6) t.log(name, 'Different', `${build.h} high, Paper has ${paper.h}`); own = PNG.sync.read(await pp.screenshot({ fullPage: true })); await pp.context().close() }
   const box = await p.evaluate(() => { const r = document.querySelector('.house').getBoundingClientRect(); return r.top })
@@ -250,10 +252,25 @@ async function reviewStates() {
   await p.context().close()
 }
 
+async function servicesOpen() {
+  const [[, pp], p] = await Promise.all([paperData(1440, 'services-open'), open(1440, 1200, SITE)]); await loadAll(p); await loadAll(pp)
+  await p.addStyleTag({ content: '.island{display:none!important}' }); const own = PNG.sync.read(await pp.screenshot({ fullPage: true })); const ref = png('services-open')
+  for (const [n, id] of [[2, 'Replace'], [3, 'Maintain']]) {
+    const name = `Services, ${id} open`; const t = run(name)
+    await p.click(`.panel:nth-child(${n}) .panel-bar`); await p.waitForTimeout(150)
+    const top = await p.evaluate(() => { document.activeElement.blur(); const e = document.querySelector('.services'); scrollTo(0, e.offsetTop); return Math.round(e.getBoundingClientRect().top) }); await p.mouse.move(2, 2)
+    const [paper, build] = [await pp.evaluate(measure, [`body > div > div:nth-child(${n - 1})`, null]), await p.evaluate(measure, ['.services', null])]
+    t.add(1 + compare(name, paper, build, t.log)); if (Math.abs(paper.h - build.h) > 0.6) t.log(name, 'Different', `${build.h} high, Paper has ${paper.h}`)
+    const crop = new PNG({ width: 1440, height: 988 }); PNG.bitblt(own, crop, 0, (n - 2) * 988, 1440, 988, 0, 0)
+    t.add(pixels(name, { png: ref, dx: 0, dy: (n - 2) * 988 }, { png: save(`services-${n}`, await p.screenshot()), dx: 0, dy: top }, [[0, 0, 1440, 984]], [], null, t.log, crop))
+  }
+  await p.context().close(); await pp.context().close()
+}
+
 const t0 = Date.now()
 await Promise.all([home(1440, 900), home(768, 1024), home(390, 844)])
-await Promise.all([menu('heating'), menu('cooling'), phoneMenu(), reviewStates()])
-await Promise.all([house('house-furnace', 1440, 'winter', 'furnace', true), house('house-boiler', 1440, 'winter', 'boiler'), house('house-summer', 1440, 'summer', null), house('house-central', 1440, 'summer', 'central', true), house('house-mini-split', 1440, 'summer', 'minisplit'), house('house-phone-furnace', 390, 'winter', 'furnace', true), house('house-phone-central', 390, 'summer', 'central', true)])
+await Promise.all([menu('heating'), menu('cooling'), phoneMenu(), reviewStates(), servicesOpen()])
+await Promise.all([house('house-furnace', 1440, 'winter', 'furnace', true), house('house-boiler', 1440, 'winter', 'boiler', true), house('house-summer', 1440, 'summer', null), house('house-central', 1440, 'summer', 'central', true), house('house-mini-split', 1440, 'summer', 'minisplit', true), house('house-phone-furnace', 390, 'winter', 'furnace', true), house('house-phone-central', 390, 'summer', 'central', true)])
 await browser.close(); server.close()
 
 const all = Object.values(totals).reduce((a, t) => ({ checks: a.checks + t.checks, bad: a.bad + t.bad }), { checks: 0, bad: 0 })

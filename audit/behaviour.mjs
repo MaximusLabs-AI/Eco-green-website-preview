@@ -84,8 +84,19 @@ async function desktop() {
     await p.keyboard.press('Escape'); await p.waitForTimeout(700)
   }
   ok('Escape zooms out', await p.evaluate(() => document.querySelector('.house').dataset.zoom === 'false'))
-  await jump(p, '.house', 200); await p.waitForTimeout(400)
-  ok('island shows after the hero', await p.evaluate(() => document.querySelector('.island').classList.contains('show')))
+  await p.click('[data-season-button="winter"]'); await p.waitForTimeout(300)
+  const listAt = () => p.evaluate(() => [...document.querySelectorAll('[data-item-row]')].map((r) => Math.round(r.getBoundingClientRect().top - document.querySelector('.house').getBoundingClientRect().top)).join())
+  const still = await listAt(); const was = await p.getAttribute('.house', 'data-item')
+  await p.mouse.move(1000, 500); await p.mouse.move(700, 400, { steps: 8 }); await p.waitForTimeout(200)
+  ok('hovering the house changes nothing', (await p.getAttribute('.house', 'data-item')) === was)
+  for (const i of ['furnace', 'boiler', 'minisplit']) {
+    await p.click(`[data-item-row="${i}"] button`); await p.waitForTimeout(900)
+    ok(`${i}: list stays put, one card on the right`, (await listAt()) === still && await p.evaluate((n) => { const c = [...document.querySelectorAll('.sign-card')].filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); const r = c[0]?.getBoundingClientRect(); return c.length === 1 && c[0].dataset.signCard === n && r.left > 480 && r.bottom <= innerHeight + 1 }, i), await listAt())
+  }
+  await p.keyboard.press('Escape'); await p.waitForTimeout(700)
+  ok('no island over the house', await p.evaluate(() => !document.querySelector('.island').classList.contains('show')))
+  await jump(p, '.services', 50); await p.waitForTimeout(400)
+  ok('island shows from the third section', await p.evaluate(() => document.querySelector('.island').classList.contains('show')))
   await jump(p, '#book'); await p.waitForTimeout(400)
   ok('island hides over a form', await p.evaluate(() => !document.querySelector('.island').classList.contains('show')))
   await p.click('.book button'); ok('empty form asks for details', (await p.textContent('.book [data-note]')).includes('add your name'))
