@@ -4,7 +4,12 @@ A design preview of the new homepage, built from the approved Paper design. It i
 
 **Preview:** https://maximuslabs-ai.github.io/Eco-green-website-preview/
 
-## Run it
+## Branches
+
+- `main`: the finished page, which GitHub Pages serves
+- `source`: the code it is built from, and the audit
+
+## Run it (from the `source` branch)
 
 ```
 npm install

@@ -1,7 +1,0 @@
-node_modules/
-dist/
-.astro/
-.env
-# full-size originals stay on our side; the site uses the web copies in public/img
-/assets/
-audit/out/
