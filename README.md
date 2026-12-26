@@ -16,7 +16,7 @@ npm install
 npm run dev        # work on it
 npm run build      # make the site in dist/
 npm run audit      # compare the build with the Paper design, both ways, score out of 10
-npm run behaviour  # menus, house, reviews, forms, keyboard, 15 screen widths
+npm run behaviour  # menus, house, services, reviews, forms, keyboard, 15 screen widths
 ```
 
 Built with Astro and TypeScript, with plain CSS so every size matches the design to the pixel. The page ships no framework.
