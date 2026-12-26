@@ -1,0 +1,27 @@
+---
+import { img } from '../data'
+const why = ['Satisfaction service guarantee', 'Home protection through our shoe covers and mats', '24/7 availability for all emergency services', 'First-time resolution focused', 'Clear communication and updates on service arrival']
+---
+<section class="about" id="about">
+  <div class="about-top">
+    <div class="about-copy">
+      <h2>About us</h2>
+      <p class="about-big" data-rise>Over 5000 and growing!</p>
+      <p>At Eco-Green, we are committed to providing top-notch services with a focus on reliability, quality, and customer satisfaction. Whether you’re facing an emergency or looking for routine service, we pride ourselves on delivering fast, professional, and affordable results.</p>
+      <p>At the heart of our business is a strong belief in building lasting relationships with our customers, offering personalized care and trustworthy solutions every step of the way.</p>
+    </div>
+    <div class="about-van">
+      <img src={img('about-van.webp')} alt="The Eco-Green van parked outside a home" loading="lazy" />
+      <svg class="d" viewBox="0 0 960 682" aria-hidden="true"><path d="M0 0H890L607 682H0Z" fill="#EDF1F3" /><path d="M890 0H926L643 682H607Z" fill="#11F795" /></svg>
+      <p class="equity nd"><span>Absolutely no private <br class="m" />equity here!</span></p>
+    </div>
+  </div>
+  <div class="why">
+    <div class="why-head">
+      <h3>Why choose us?</h3>
+      <p>Our experience allows us to get the job done the right way, the first time.</p>
+      <p class="equity d"><span>Absolutely no private<br />equity here!</span></p>
+    </div>
+    <ul>{why.map((w) => <li>{w}</li>)}</ul>
+  </div>
+</section>

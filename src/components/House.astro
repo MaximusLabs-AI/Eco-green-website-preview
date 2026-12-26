@@ -1,61 +1,37 @@
 ---
-import { items } from '../data'
-import winterBack from '../house/winter-back.svg?raw'
-import winterWorld from '../house/winter-world.svg?raw'
-import summerBack from '../house/summer-back.svg?raw'
-import summerWorld from '../house/summer-world.svg?raw'
-const seasons = [
-  { id: 'winter', back: winterBack, world: winterWorld, first: 'furnace' },
-  { id: 'summer', back: summerBack, world: summerWorld, first: 'central' },
+import { PHONE, TEL } from '../data'
+import heatingBack from '../house/heating-back.svg?raw'
+import heatingWorld from '../house/heating-world.svg?raw'
+import coolingBack from '../house/cooling-back.svg?raw'
+import coolingWorld from '../house/cooling-world.svg?raw'
+// Heating is a warm, sunny scene and Cooling a cold, snowy one
+// tags: name, then the spot in the drawing; the last two only fit on desktop
+type Tag = [string, number, number, string?]
+const seasons: { id: string; back: string; world: string; tags: Tag[] }[] = [
+  { id: 'heating', back: heatingBack, world: heatingWorld, tags: [['Furnace', 712, 808], ['Water heater', 840, 808], ['Boiler', 968, 808], ['Radiator', 992, 608], ['Thermostat', 818, 534], ['Mini split', 968, 276]] },
+  { id: 'cooling', back: coolingBack, world: coolingWorld, tags: [['Mini split', 968, 276], ['Thermostat', 818, 534], ['Ductwork', 771, 652], ['Central AC', 1142, 622, 'd'], ['Rooftop unit', 1346, 330, 'd']] },
 ]
-const outline = (id: string) => items.find((i) => i.id === id)!.outline
 ---
-<section class="house" id="house" data-house data-season="winter" data-item="furnace" data-zoom="false">
+<section class="house" id="house" data-house data-season="heating">
   <div class="house-head">
-    <h2>Where’s the <br class="nm" />trouble?<br /> Tap your home.</h2>
-    <div class="switch" role="group" aria-label="Season">
-      <button type="button" data-season-button="winter" aria-pressed="true">Winter</button>
-      <button type="button" data-season-button="summer" aria-pressed="false">Summer</button>
-    </div>
+    <h2>Heating or <br class="nm" />cooling?</h2>
+    <p>Choose one and see what we repair, install and service.</p>
+    <a class="choice" href="#heating" data-choose="heating" aria-current="true"><b>Heating</b><span>Furnaces, boilers, water heaters</span></a>
+    <a class="choice" href="#cooling" data-choose="cooling"><b>Cooling</b><span><span class="nt-i">Central AC</span><span class="t-i">AC</span>, mini-splits, rooftop units</span></a>
   </div>
-  <div class="scene" data-scene>
+  <div class="scene" data-scene aria-hidden="true">
     {seasons.map((s) => (
-      <div class={`season ${s.id}`} aria-hidden="true">
+      <div class={`season ${s.id}`}>
         <svg class="layer"><g class="cam" set:html={s.back} /></svg>
-        {s.id === 'winter' && <canvas class="layer" data-snow="back"></canvas>}
-        <svg class="layer world">
-          <defs><clipPath id={`spot-${s.id}`}><path data-spot-clip d="" /></clipPath></defs>
-          <g class="cam">
-            <g id={`world-${s.id}`} set:html={s.world} />
-            <path class="outline" data-outline d={outline(s.first)} />
-            <rect class="dim" x="-1400" y="-1400" width="4600" height="3600" fill={s.id === 'winter' ? '#10161A' : '#FFFFFF'} />
-            <g class="spot"><g clip-path={`url(#spot-${s.id})`}><g set:html={s.back} /><use href={`#world-${s.id}`} /></g><path data-spot-line d="" /></g>
-            {items.map((i) => <path class="hit" data-hit={i.id} d={i.outline} />)}
-          </g>
-        </svg>
-        {s.id === 'winter' && <canvas class="layer" data-snow="front"></canvas>}
+        {s.id === 'cooling' && <canvas class="layer" data-snow="back"></canvas>}
+        <svg class="layer"><g class="cam" set:html={s.world} /></svg>
+        {s.id === 'cooling' && <canvas class="layer" data-snow="front"></canvas>}
+        {s.tags.map(([name, x, y, only]) => <span class:list={['tag', only]} style={`--x:${x};--y:${y}`}>{name}</span>)}
       </div>
     ))}
   </div>
-  <svg class="house-panel d" viewBox="0 0 600 900" aria-hidden="true"><path d="M540 0H574L454 900H420Z" fill="#11F795" /><path class="panel-fill" d="M0 0H541L421 900H0Z" /></svg>
-  <svg class="house-panel t" viewBox="0 0 400 760" aria-hidden="true"><path d="M356 0H380L292 760H268Z" fill="#11F795" /><path class="panel-fill" d="M0 0H357L269 760H0Z" /></svg>
+  <svg class="house-panel d" viewBox="0 0 600 900" aria-hidden="true"><path d="M540 0H574L454 900H420Z" fill="#11F795" /><path d="M0 0H541L421 900H0Z" fill="#2B363E" /></svg>
+  <svg class="house-panel t" viewBox="0 0 400 760" aria-hidden="true"><path d="M356 0H380L292 760H268Z" fill="#11F795" /><path d="M0 0H357L269 760H0Z" fill="#2B363E" /></svg>
   <canvas class="house-snow" data-snow="panel" aria-hidden="true"></canvas>
-  <ul class="items" data-items aria-label="Equipment in the picture">
-    {items.map((i) => (
-      <li data-item-row={i.id} data-spot={i.spot} data-outline-path={i.outline} class:list={{ on: i.id === 'furnace' }} style={`--mark:${i.mark}px`}>
-        <button type="button" aria-expanded="false"><span>{i.name}</span></button>
-      </li>
-    ))}
-  </ul>
-  <div class="cards nm">
-    {items.map((i) => (
-      <article class="sign-card" data-sign-card={i.id}>
-        <h3>{i.name}</h3>
-        <ul>{i.signs.map((s) => <li>{s}</li>)}</ul>
-        <a class="btn btn-mint" href="#book" data-help={i.name}>{i.book}</a>
-      </article>
-    ))}
-  </div>
-  <div class="signs-phone m" data-signs-phone hidden></div>
-  <button class="btn zoom-out nm" type="button" data-zoom-out>Back to the whole home</button>
+  <p class="house-call"><span data-house-ask>No heat now?</span> <a href={TEL}>Call {PHONE}</a></p>
 </section>

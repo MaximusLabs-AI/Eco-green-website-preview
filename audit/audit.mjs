@@ -18,9 +18,9 @@ const pictures = JSON.parse(readFileSync(join(HERE, 'paper/pictures.json'), 'utf
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' }
 const FONTS = `@font-face{font-family:"Josefin Sans";src:url(${BASE}fonts/josefin-sans.woff2);font-weight:100 700}@font-face{font-family:"Open Sans";src:url(${BASE}fonts/open-sans.woff2);font-weight:300 800}`
 const TOKENS = ':root{--color-ink:#1A2228;--color-muted:#56616A;--color-white:#fff;--color-soft:#F3F6F8;--color-line:#D8DFE4;--color-slate:#2B363E;--color-on-slate:#C9D3DA;--color-mint:#11F795;--color-green:#067A4A;--color-field:#8B979F}'
-const paperPage = (name) => `<!doctype html><meta charset=utf-8><style>${FONTS}${TOKENS}*{margin:0;padding:0}body{margin:0}${name.startsWith('house-') && !name.includes('phone') ? 'body>div{height:900px}' : ''}</style>` + toHtml(readFileSync(join(HERE, 'paper', name + '.jsx'), 'utf8')).replace(/url\(paper:(\w+)\.\w+\)/g, (_, id) => pictures[id] ? `url(${BASE}img/${pictures[id]}.${pictures[id].startsWith('nav-') ? 'svg' : 'webp'})` : `url(/house/${id}.png)`)
-  // Paper's export draws the five stars 1.035em apart; browsers pick another star font, so the reference uses the export's width
-  .replace(/<(p|span)([^>]*?font-size:(\d+)px[^>]*)>★★★★★/g, (_, t, a, z) => `<${t}${a.replace('style="', `style="width:${z * 5.175}px;height:1em;`)}>`)
+const paperPage = (name) => `<!doctype html><meta charset=utf-8><style>${FONTS}${TOKENS}*{margin:0;padding:0}body{margin:0}</style>` + toHtml(readFileSync(join(HERE, 'paper', name + '.jsx'), 'utf8')).replace(/url\(paper:(\w+)\.\w+\)/g, (_, id) => pictures[id] ? `url(${BASE}img/${pictures[id]}.${pictures[id].startsWith('nav-') ? 'svg' : 'webp'})` : `url(/house/${id}.png)`)
+  // Paper's export draws the five stars 1.05em apart; browsers pick another star font, so the reference uses the export's width
+  .replace(/<(p|span)([^>]*?font-size:(\d+)px[^>]*)>★★★★★/g, (_, t, a, z) => `<${t}${a.replace('style="', `style="width:${z * 5.25}px;height:1em;`)}>`)
 
 const server = createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0])
@@ -74,7 +74,7 @@ const measure = ([rootSel, skip]) => {
     const src = i.tagName === 'IMG' ? (i.currentSrc || i.src) : ''; const bg = getComputedStyle(i).backgroundImage
     const url = bg.startsWith('url') ? bg : src
     if (!url || i.closest('.scene') || !seen(i) || (skip && i.closest(skip))) continue
-    const name = url.match(/([\w-]+)\.\w+["')]*$/)?.[1]; if (url.includes('/house/')) continue
+    const name = url.match(/([\w-]+)\.\w+["')]*$/)?.[1]?.replace(/-s$/, ''); if (url.includes('/house/')) continue
     const r = i.getBoundingClientRect(); const c = clipOf(i); if (!inside(r, c)) { beyond++; continue }
     const L = Math.max(r.left, c[0]); const T = Math.max(r.top, c[1])
     pics.push({ name, x: L - o.left, y: T - o.top, w: Math.min(r.right, c[2]) - L, h: Math.min(r.bottom, c[3]) - T })
@@ -163,29 +163,35 @@ function pixels(board, a, b, areas, masks, sectionAt, log, own) {
 }
 const png = (name) => PNG.sync.read(readFileSync(join(HERE, 'paper', name + '.png')))
 
-const SECTIONS = { topbar: 'contact bar', header: 'header', hero: 'hero', facts: 'highlights', book: 'booking form', house: 'house', services: 'services', electrical: 'electrical', work: 'work photos', story: '24/7 story', reviews: 'reviews', pricing: 'prices', areas: 'areas', faq: 'questions', related: 'related services', footer: 'footer' }
+const SECTIONS = { topbar: 'contact bar', header: 'header', hero: 'hero', facts: 'highlights', house: 'house', services: 'our services', repair: 'repair, replace, maintain', electrical: 'electrical', about: 'about us', work: 'work grid', awards: 'awards', reviews: 'reviews', pricing: 'prices', areas: 'areas', faq: 'questions', related: 'related services', footer: 'footer' }
 const issues = []; const totals = {}; const notes = []
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe' })
 const open = async (w, h, url) => { const c = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const p = await c.newPage(); p.on('pageerror', (e) => issues.push(['Page', 'Script error', e.message, 1])); await p.goto(url, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); return p }
 const loadAll = (p) => p.evaluate(async () => { document.querySelectorAll('img').forEach((i) => { i.loading = 'eager' }); await Promise.all([...document.images].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {}))) })
 const paperData = async (w, name) => { const p = await open(w, 900, `${ORIGIN}/paper/${name}`); const d = await p.evaluate(measure, ['body > div', '[layer-name^="Floating island"]']); return [d, p] }
 const run = (name, list) => { totals[name] = totals[name] ?? { checks: 0, bad: 0 }; return { log: (b, kind, text, n = 1) => { totals[name].bad += n; issues.push([b, kind, text, n]) }, add: (n) => { totals[name].checks += n } } }
+// Chrome repeats the picture past 16384px, so long pages are taken in pieces
+const whole = async (p) => {
+  const [w, h] = await p.evaluate(() => [innerWidth, document.documentElement.scrollHeight]); const out = new PNG({ width: w, height: h })
+  for (let y = 0; y < h; y += 4000) { const H = Math.min(4000, h - y); const part = PNG.sync.read(await p.screenshot({ fullPage: true, clip: { x: 0, y, width: w, height: H } })); PNG.bitblt(part, out, 0, 0, w, H, 0, y) }
+  return out
+}
 const save = (name, buf) => { writeFileSync(join(OUT, name + '.png'), buf); return PNG.sync.read(buf) }
 
 async function home(w, vh) {
   const name = `Homepage ${w}`; const t = run(name)
   const [[paper, pp], p] = await Promise.all([paperData(w, `home-${w}`), open(w, vh, SITE)])
   await loadAll(p)
-  const build = await p.evaluate(measure, ['body', '.island,.skip,dialog,.scene'])
+  const build = await p.evaluate(measure, ['body', '.island,.skip,dialog,.scene svg'])
   const secs = await p.evaluate((k) => k.map((c) => { const r = document.querySelector('.' + c).getBoundingClientRect(); return [r.top + scrollY, r.height] }), Object.keys(SECTIONS))
   const psecs = await pp.evaluate(() => [...document.querySelector('body > div').children].filter((c) => !/^Floating/.test(c.getAttribute('layer-name') ?? '')).map((c) => { const r = c.getBoundingClientRect(); return [r.top, r.height] }))
   Object.values(SECTIONS).forEach((s, i) => { t.add(1); if (!psecs[i] || Math.abs(psecs[i][1] - secs[i][1]) > 0.6) t.log(name, 'Different', `${s} is ${secs[i][1].toFixed(1)} high, Paper has ${psecs[i]?.[1].toFixed(1)}`) })
   if (psecs.length !== secs.length) t.log(name, 'Different', `${secs.length} sections, Paper has ${psecs.length}`)
   t.add(compare(name, paper, build, t.log))
-  const shot = save(`home-${w}`, await p.screenshot({ fullPage: true })); const ref = png(`home-${w}`)
+  const shot = save(`home-${w}`, PNG.sync.write(await whole(p))); const ref = png(`home-${w}`)
   const isl = await pp.evaluate(() => { const r = document.querySelector('[layer-name^="Floating island"]').getBoundingClientRect(); return [r.left, r.top, r.width, r.height] })
   const at = (y) => Object.values(SECTIONS)[secs.findLastIndex((s) => s[0] <= y + 6)]
-  t.add(pixels(name, { png: ref, dx: 0, dy: 0 }, { png: shot, dx: 0, dy: 0 }, secs.map(([top, h]) => [0, Math.round(top), w, Math.round(h)]), [[isl[0] - 36, isl[1] - 24, isl[2] + 72, isl[3] + 72]], at, t.log, PNG.sync.read(await pp.screenshot({ fullPage: true }))))
+  t.add(pixels(name, { png: ref, dx: 0, dy: 0 }, { png: shot, dx: 0, dy: 0 }, secs.map(([top, h]) => [0, Math.round(top), w, Math.round(h)]), [[isl[0] - 36, isl[1] - 24, isl[2] + 72, isl[3] + 72]], at, t.log, await whole(pp)))
   notes.push(`${name}: ${build.beyond} words or pictures sit past the edge of the swipe rows, closed answers or menus; Paper draws ${paper.beyond}.`)
   // the island: same words, size and distance from the right edge
   const it = run(`Island ${w}`)
@@ -207,7 +213,7 @@ async function menu(id) {
   const [[paper, pp], p] = await Promise.all([paperData(1440, `menu-${id}`), open(1440, 900, SITE)])
   await loadAll(p); await p.hover(`[data-menu="${id}"]`); if (id === 'cooling') await p.hover(`[data-list="cooling"] li:nth-child(3) a`)
   await p.waitForTimeout(150); await loadAll(p)
-  const build = await p.evaluate(measure, ['body', '.island,.skip,dialog,.scene,.menu-pics img:not(.on)'])
+  const build = await p.evaluate(measure, ['body', '.island,.skip,dialog,.scene svg,.menu-pics img:not(.on)'])
   for (const k of ['words', 'pics']) { build[k] = build[k].filter((i) => i.y < 600); paper[k] = paper[k].filter((i) => i.y < 600) }
   for (const i of build.pics) i.h = Math.min(i.h, 620 - i.y) // the board ends at 620
   t.add(compare(name, paper, build, t.log))
@@ -223,54 +229,9 @@ async function phoneMenu() {
   t.add(pixels(name, { png: png('phone-menu'), dx: 0, dy: 0 }, { png: save('phone-menu', await p.screenshot()), dx: 0, dy: 0 }, [[0, 0, 390, 844]], [], null, t.log, PNG.sync.read(await pp.screenshot())))
   await p.context().close(); await pp.context().close()
 }
-async function house(file, w, season, item, words) {
-  const name = `House ${w === 390 ? 'on a phone ' : ''}${file.replace('house-', '').replace('phone-', '').replace('-', ' ')}`; const t = run(name)
-  const p = await open(w, 1200, SITE)
-  if (season === 'summer') await p.click('[data-season-button="summer"]')
-  if (item) await p.click(`[data-item-row="${item}"] button`)
-  await p.waitForTimeout(200)
-  await p.evaluate(() => { document.activeElement.blur(); const y = document.querySelector('.house').offsetTop; scrollTo(0, y); const s = document.createElement('style'); s.textContent = '.island{display:none!important}'; document.head.append(s) }); await p.mouse.move(2, 2)
-  const build = await p.evaluate(measure, ['.house', '.skip,.scene'])
-  let own
-  const drawn = { 'house-summer': 'summer-home' }[file]
-  if (drawn) own = PNG.sync.read(readFileSync(join(HERE, 'paper/img', drawn + '.png'))) // the house picture placed on that board
-  if (words) { const [paper, pp] = await paperData(w, file); t.add(compare(name, paper, build, t.log) + 1); if (Math.abs(paper.h - build.h) > 0.6) t.log(name, 'Different', `${build.h} high, Paper has ${paper.h}`); own = PNG.sync.read(await pp.screenshot({ fullPage: true })); await pp.context().close() }
-  const box = await p.evaluate(() => { const r = document.querySelector('.house').getBoundingClientRect(); return r.top })
-  const shot = save(file, await p.screenshot()); const ref = png(file)
-  t.add(pixels(name, { png: ref, dx: 0, dy: 0 }, { png: shot, dx: 0, dy: Math.round(box) }, [[0, 0, w, Math.min(ref.height, 1190)]], [], null, t.log, own))
-  await p.context().close()
-}
-async function reviewStates() {
-  const ref = png('reviews-2-and-3'); const p = await open(1440, 1200, SITE); await loadAll(p)
-  await p.addStyleTag({ content: '.island{display:none!important}' })
-  for (const [n, dy] of [[2, 0], [3, ref.height - 1065]]) {
-    const name = `Review ${n}`; const t = run(name)
-    await p.click('[data-next="reviews"]'); await p.waitForTimeout(150)
-    const top = await p.evaluate(() => { document.activeElement.blur(); const e = document.querySelector('.reviews'); scrollTo(0, e.offsetTop); return Math.round(e.getBoundingClientRect().top) }); await p.mouse.move(2, 2)
-    t.add(pixels(name, { png: ref, dx: 0, dy }, { png: save(`review-${n}`, await p.screenshot()), dx: 0, dy: top }, [[0, 0, 1440, 1060]], [], null, t.log))
-  }
-  await p.context().close()
-}
-
-async function servicesOpen() {
-  const [[, pp], p] = await Promise.all([paperData(1440, 'services-open'), open(1440, 1200, SITE)]); await loadAll(p); await loadAll(pp)
-  await p.addStyleTag({ content: '.island{display:none!important}' }); const own = PNG.sync.read(await pp.screenshot({ fullPage: true })); const ref = png('services-open')
-  for (const [n, id] of [[2, 'Replace'], [3, 'Maintain']]) {
-    const name = `Services, ${id} open`; const t = run(name)
-    await p.click(`.panel:nth-child(${n}) .panel-bar`); await p.waitForTimeout(150)
-    const top = await p.evaluate(() => { document.activeElement.blur(); const e = document.querySelector('.services'); scrollTo(0, e.offsetTop); return Math.round(e.getBoundingClientRect().top) }); await p.mouse.move(2, 2)
-    const [paper, build] = [await pp.evaluate(measure, [`body > div > div:nth-child(${n - 1})`, null]), await p.evaluate(measure, ['.services', null])]
-    t.add(1 + compare(name, paper, build, t.log)); if (Math.abs(paper.h - build.h) > 0.6) t.log(name, 'Different', `${build.h} high, Paper has ${paper.h}`)
-    const crop = new PNG({ width: 1440, height: 988 }); PNG.bitblt(own, crop, 0, (n - 2) * 988, 1440, 988, 0, 0)
-    t.add(pixels(name, { png: ref, dx: 0, dy: (n - 2) * 988 }, { png: save(`services-${n}`, await p.screenshot()), dx: 0, dy: top }, [[0, 0, 1440, 984]], [], null, t.log, crop))
-  }
-  await p.context().close(); await pp.context().close()
-}
-
 const t0 = Date.now()
 await Promise.all([home(1440, 900), home(768, 1024), home(390, 844)])
-await Promise.all([menu('heating'), menu('cooling'), phoneMenu(), reviewStates(), servicesOpen()])
-await Promise.all([house('house-furnace', 1440, 'winter', 'furnace', true), house('house-boiler', 1440, 'winter', 'boiler', true), house('house-summer', 1440, 'summer', null), house('house-central', 1440, 'summer', 'central', true), house('house-mini-split', 1440, 'summer', 'minisplit', true), house('house-phone-furnace', 390, 'winter', 'furnace', true), house('house-phone-central', 390, 'summer', 'central', true)])
+await Promise.all([menu('heating'), menu('cooling'), phoneMenu()])
 await browser.close(); server.close()
 
 const all = Object.values(totals).reduce((a, t) => ({ checks: a.checks + t.checks, bad: a.bad + t.bad }), { checks: 0, bad: 0 })

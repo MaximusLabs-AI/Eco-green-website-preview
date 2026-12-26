@@ -1,44 +1,57 @@
 ---
-import { img } from '../data'
-const list = [
-  { name: 'Repair', pic: 'repair.webp', alt: 'Two outdoor AC units beside a house', long: 'We test the system, explain what we found in plain language and give you your options.', short: 'We test the system, explain what we found and give you your options.', points: ['24/7 for emergencies', 'Shoe covers and mats down first', 'You see the price before work begins'], cta: 'Book a repair' },
-  { name: 'Replace', pic: 'replace.webp', alt: 'A new rooftop unit in place', long: 'When repairs stop making sense, we help you choose the right system and install it cleanly.', short: 'We help you choose the right system, size it to your home and install it.', points: ['Sized to your home, not the old unit', 'Old equipment taken away', 'We show you how it all works'], cta: 'Book a visit' },
-  { name: 'Maintain', pic: 'maintain.webp', small: 'maintain-small.webp', alt: 'A boiler EcoGreen services', long: 'A yearly check catches worn parts before they fail.', short: 'A yearly check catches worn parts before they fail.', points: ['Heating in the fall, cooling in the spring', 'Filters, burners and coils checked', 'Carbon monoxide safety check'], cta: 'Book a visit' },
+import { img, menus, PHONE, TEL } from '../data'
+const [heating, cooling] = menus
+const blocks = [
+  { ...heating, pic: 'service-heating.webp', alt: 'Two boilers EcoGreen installed in a basement', text: 'Furnaces, boilers and water heaters, repaired fast when they quit, installed right when it’s time to replace.', book: 'Book heating service', form: 'Furnace' },
+  { ...cooling, pic: 'service-cooling.webp', alt: 'A new air conditioner beside a house', text: 'Central AC, ductless mini-splits and commercial rooftop units, from a single condo to a high-rise roof.', book: 'Book cooling service', form: 'Central AC' },
 ]
+const also = [
+  ['Thermostats', 'Accurate temperature control for your home or office, energy-efficient and reliable.'],
+  ['New duct installation', 'Custom solutions to fit your space for efficient airflow and better heating and cooling performance.'],
+  ['Commercial and residential', 'From your residential HVAC system to a commercial HVAC system, we can do it all.'],
+]
+const night = [['2:30 a.m.', '“Our furnace broke at 2:30 a.m.”'], ['5:30 a.m.', '“We called at 5:30 a.m.”'], ['6:00 a.m.', 'Eco-Green called back, hours before two other companies.'], ['Next day', 'A new furnace was installed.']]
 ---
 <section class="services" id="services">
-  <h2 data-rise>Repair it, replace it or keep it running</h2>
-  <div class="panels swipe" data-panels data-swipe="services" tabindex="-1">
-    {list.map((s, i) => (
-      <article class:list={['panel', { open: i === 0 }]}>
-        <picture class="panel-pic">{s.small && <source media="(max-width: 1199.98px)" srcset={img(s.small)} />}<img src={img(s.pic)} alt={s.alt} loading="lazy" /></picture>
-        <div class="panel-body">
-          <div>
-            <h3>{s.name}</h3>
-            {s.long === s.short ? <p>{s.long}</p> : <Fragment><p class="d">{s.long}</p><p class="nd">{s.short}</p></Fragment>}
-            {s.points.length > 0 && <ul class="d">{s.points.map((p) => <li>{p}</li>)}</ul>}
-            <a class="text-link m" href="#book">{s.cta}</a>
-          </div>
-          <a class="btn btn-mint d" href="#book">{s.cta}</a>
-        </div>
-        <button class="panel-bar d" type="button" aria-label={`Show ${s.name}`}><span>{s.name}</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" /></svg></button>
-      </article>
-    ))}
+  <div class="services-head">
+    <h2 data-rise>Our services</h2>
+    <p>We specialize in HVAC service, replacement, and repair for both residential and commercial customers in Chicagoland. No project is too small and no project is too big.</p>
   </div>
-  <div class="swipe-bar m" data-swipe-bar="services" style="--w:33.143%" aria-hidden="true"><i></i></div>
+  {blocks.map((b, n) => (
+    <article class={`service service-${b.id}`} id={b.id}>
+      <img src={img(b.pic)} alt={b.alt} loading="lazy" />
+      {n === 0
+        ? <Fragment><svg class="d" viewBox="0 0 980 742" aria-hidden="true"><path d="M348 0H980V742H40Z" fill="#2B363E" /><path d="M312 0H348L40 742H4Z" fill="#11F795" /></svg><svg class="t" viewBox="0 0 568 692" aria-hidden="true"><path d="M168 0H568V692H30Z" fill="#2B363E" /><path d="M142 0H168L30 692H4Z" fill="#11F795" /></svg></Fragment>
+        : <Fragment><svg class="d" viewBox="0 0 990 742" aria-hidden="true"><path d="M0 0H948L640 742H0Z" fill="#1A2228" /><path d="M948 0H984L676 742H640Z" fill="#11F795" /></svg><svg class="t" viewBox="0 0 568 692" aria-hidden="true"><path d="M0 0H538L400 692H0Z" fill="#1A2228" /><path d="M538 0H564L426 692H400Z" fill="#11F795" /></svg></Fragment>}
+      <div class="service-copy">
+        <h3><span>{b.label}</span></h3>
+        <p>{b.text}</p>
+        <ul class="rows">{b.links.map((l, i) => <li><a class:list={{ on: n === 0 && i === 0 }} href="#estimate" data-for={l.ask} data-ask={l.title}><b>{l.title}</b><span>{l.text}</span></a></li>)}</ul>
+        <a class="btn btn-white" href="#estimate" data-for={b.form} data-ask={`${b.label} service`}>{b.book}</a>
+      </div>
+    </article>
+  ))}
+  <ul class="also" data-once="slashes">{also.map(([t, p], i) => <li style={`--n:${i}`}><i class="slash" aria-hidden="true"></i><div><h3>{t}</h3><p>{p}</p></div></li>)}</ul>
+  <div class="night" id="emergency">
+    <h3>No heat? No cooling? <br class="nd" />We answer 24/7.</h3>
+    <p>One night in January 2026, told by Bret in a Google review.</p>
+    <ol>{night.map(([t, q]) => <li><strong>{t}</strong><span>{q}</span></li>)}</ol>
+    <a class="btn btn-white" href={TEL}>Call {PHONE}</a>
+  </div>
 </section>
 
-<section class="electrical">
-  <div class="elec-pic">
-    <img src={img('electrical.webp')} alt="An EcoGreen technician testing wiring on a unit" loading="lazy" />
-    <svg class="d" viewBox="0 0 760 762" aria-hidden="true"><path d="M316 0H760V762H0Z" fill="#1A2228" /><path d="M280 0H316L0 762H-36Z" fill="#11F795" /></svg>
-    <svg class="t" viewBox="0 0 560 562" aria-hidden="true"><path d="M233 0H560V562H0Z" fill="#1A2228" /><path d="M205 0H233L0 562H-28Z" fill="#11F795" /></svg>
-    <svg class="m" viewBox="0 0 392 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70L392 0V70Z" fill="#1A2228" /><path d="M0 54L392 -14V2L0 70Z" fill="#11F795" /></svg>
+<dialog class="ask" data-ask-card aria-labelledby="ask-title">
+  <div class="ask-head">
+    <div><h2 id="ask-title" tabindex="-1">Book a call</h2><p>Leave your number and we’ll call you.</p></div>
+    <button type="button" aria-label="Close" data-ask-close><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M15 15l14 14M29 15L15 29" /></svg></button>
   </div>
-  <div class="elec-copy" data-rise>
-    <h2>The electrical side of heating and cooling</h2>
-    <p>A system that won’t start often comes down to one electrical part. We test it first, then talk about anything bigger.</p>
-    <ul class="d"><li>Capacitors and igniters</li><li>Thermostats</li><li>Control boards</li><li>Blower and inducer motors</li></ul>
-    <p class="elec-parts nd">Capacitors, igniters, thermostats, control boards, blower and inducer motors.</p>
-  </div>
-</section>
+  <form data-form novalidate>
+    <input type="hidden" name="service" />
+    <label class="f"><span>Name</span><input name="name" autocomplete="name" required /></label>
+    <label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+    <label class="f f-all"><span>Service address</span><input name="address" autocomplete="street-address" /></label>
+    <button class="btn btn-mint" type="submit">Book a call</button>
+    <a class="btn btn-ink" href={TEL}>Call {PHONE}</a>
+    <p class="form-note" role="status" data-note hidden></p>
+  </form>
+</dialog>

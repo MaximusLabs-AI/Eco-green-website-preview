@@ -1,0 +1,38 @@
+---
+import { img } from '../data'
+const list = [
+  { name: 'Repair', pic: 'repair-rooftop.webp', alt: 'A rooftop unit EcoGreen services, with the Chicago skyline behind', text: 'We test the system, explain what we found in plain language and give you your options.', points: ['24/7 for emergencies', 'Shoe covers and mats down first', 'You see the price before work begins'], cta: 'Book a repair' },
+  { name: 'Replace', pic: 'replace.webp', alt: 'A new rooftop unit in place', text: 'When repairs stop making sense, we help you choose the right system and install it cleanly.', points: ['Sized to your home, not the old unit', 'Old equipment taken away', 'We show you how it all works'], cta: 'Book a visit' },
+  { name: 'Maintain', pic: 'maintain.webp', alt: 'A boiler EcoGreen services', text: 'A yearly check catches worn parts before they fail.', points: ['Heating in the fall, cooling in the spring', 'Filters, burners and coils checked', 'Carbon monoxide safety check'], cta: 'Book a visit' },
+]
+---
+<section class="repair" id="repair">
+  <h2 data-rise>Repair it, replace it or keep it running</h2>
+  <div class="cards">
+    {list.map((s) => (
+      <article class={`card card-${s.name.toLowerCase()}`}>
+        <img src={img(s.pic)} alt={s.alt} loading="lazy" />
+        <h3><span>{s.name}</span></h3>
+        <div class="card-body">
+          <div><p>{s.text}</p><ul>{s.points.map((p) => <li>{p}</li>)}</ul></div>
+          <a class="btn btn-white" href="#estimate">{s.cta}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="electrical">
+  <div class="elec-pic">
+    <img src={img('electrical.webp')} alt="An EcoGreen technician testing wiring on a unit" loading="lazy" />
+    <svg class="d" viewBox="0 0 760 762" aria-hidden="true"><path d="M316 0H760V762H0Z" fill="#1A2228" /><path d="M280 0H316L0 762H-36Z" fill="#11F795" /></svg>
+    <svg class="t" viewBox="0 0 560 562" aria-hidden="true"><path d="M233 0H560V562H0Z" fill="#1A2228" /><path d="M205 0H233L0 562H-28Z" fill="#11F795" /></svg>
+    <svg class="m" viewBox="0 0 392 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70L392 0V70Z" fill="#1A2228" /><path d="M0 54L392 -14V2L0 70Z" fill="#11F795" /></svg>
+  </div>
+  <div class="elec-copy" data-rise>
+    <h2>The electrical side of heating and cooling</h2>
+    <p>A system that won’t start often comes down to one electrical part. We test it first, then talk about anything bigger.</p>
+    <ul class="d"><li>Capacitors and igniters</li><li>Thermostats</li><li>Control boards</li><li>Blower and inducer motors</li></ul>
+    <p class="elec-parts nd">Capacitors, igniters, thermostats, control boards, blower and inducer motors.</p>
+  </div>
+</section>

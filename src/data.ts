@@ -1,5 +1,3 @@
-import shapes from './house/items.json'
-
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 export const img = (name: string) => `${base}img/${name}`
 export const asset = (path: string) => `${base}${path}`
@@ -7,71 +5,55 @@ export const asset = (path: string) => `${base}${path}`
 export const PHONE = '(847) 858-2381'
 export const TEL = 'tel:+18478582381'
 export const EMAIL = 'Service@EcoHVACPros.com'
+// EcoGreen's Google listing: directions and all reviews
 export const MAPS = 'https://maps.app.goo.gl/ThzzXGSrNC8xoFw47'
 // Pages the preview doesn't have yet open on EcoGreen's current site
 export const LIVE = 'https://ecogreencomfort.com/'
+export const FACEBOOK = 'https://www.facebook.com/EcoGreenComfort'
 
 export const menus = [
   {
     id: 'heating', label: 'Heating', ask: 'No heat now?',
     links: [
-      { title: 'Furnace repair and service', text: 'No heat, odd noises, yearly tune-ups', pic: 'nav-furnace.svg' },
-      { title: 'Furnace installation', text: 'High-efficiency replacements, done right', pic: 'nav-furnace.svg' },
-      { title: 'Boilers, water and steam', text: 'Residential and commercial boilers', pic: 'nav-boiler.svg' },
-      { title: 'Water heaters', text: 'Tank and tankless, repair and install', pic: 'nav-heater.svg' },
+      { title: 'Furnace repair and service', ask: 'Furnace', text: 'No heat, odd noises, yearly tune-ups', pic: 'nav-furnace.svg' },
+      { title: 'Furnace installation', ask: 'Furnace', text: 'High-efficiency replacements, done right', pic: 'nav-furnace.svg' },
+      { title: 'Boilers, water and steam', ask: 'Boiler', text: 'Residential and commercial boilers', pic: 'nav-boiler.svg' },
+      { title: 'Water heaters', ask: 'Water heater', text: 'Tank and tankless, repair and install', pic: 'nav-heater.svg' },
     ],
   },
   {
     id: 'cooling', label: 'Cooling', ask: 'No cooling now?',
     links: [
-      { title: 'AC repair and service', text: 'Warm air, leaks, cleaning and tune-ups', pic: 'nav-ac.svg' },
-      { title: 'AC installation', text: 'New central air, sized for your home', pic: 'nav-ac.svg' },
-      { title: 'Ductless mini-splits', text: 'Comfort for rooms without ductwork', pic: 'nav-mini-split.svg' },
-      { title: 'Rooftop units', text: 'Commercial RTU service and installs', pic: 'nav-rooftop.svg' },
+      { title: 'AC repair and service', ask: 'Central AC', text: 'Warm air, leaks, cleaning and tune-ups', pic: 'nav-ac.svg' },
+      { title: 'AC installation', ask: 'Central AC', text: 'New central air, sized for your home', pic: 'nav-ac.svg' },
+      { title: 'Ductless mini-splits', ask: 'Ductless mini-split', text: 'Comfort for rooms without ductwork', pic: 'nav-mini-split.svg' },
+      { title: 'Rooftop units', ask: 'Rooftop unit', text: 'Commercial RTU service and installs', pic: 'nav-rooftop.svg' },
     ],
   },
 ]
 
 const more: [string, string][] = [
-  ['Our work', '#work'], ['About', `${LIVE}#about`], ['Reviews', '#reviews'], ['Blog', `${LIVE}blog/`], ['Contact', '#estimate'],
+  ['Our work', '#work'], ['About', '#about'], ['Reviews', '#reviews'], ['Blog', `${LIVE}blog/`], ['Contact', '#estimate'],
 ]
 export const navLinks = more
 
-type Halo = [number, number, number, number]
-const slanted = ([x, y, w, h]: Halo, pad: number) => {
-  const k = Math.round(h * 0.15)
-  return `M${x - pad} ${y - pad}H${x + w + pad + k}L${x + w + pad} ${y + h + pad}H${x - pad - k}Z`
-}
-// Warning signs are EcoGreen's own, from ecogreencomfort.com
-// width of the slanted highlight on desktop, from the design; tablets use 14px less, phones 4px
-const marks: Record<string, number> = { furnace: 136, boiler: 268, minisplit: 156, central: 168, ductwork: 268, heater: 196, thermostat: 174, rooftop: 188 }
-const list: { id: keyof typeof shapes.halo; name: string; signs: string[]; book: string }[] = [
-  { id: 'furnace', name: 'Furnace', book: 'Book a furnace repair', signs: ['No heat, or not enough heat', 'Cold air from the vents', 'Turning on and off every few minutes', 'Banging, squealing or a burning smell'] },
-  { id: 'ductwork', name: 'Ductwork and vents', book: 'Book a visit', signs: ['Some rooms always too hot or too cold', 'Weak airflow from the vents', 'Dusty or noisy vents'] },
-  { id: 'heater', name: 'Water heater', book: 'Book a water heater repair', signs: ['No hot water, or it runs out fast', 'Water pooling around the tank', 'Rusty water or popping noises'] },
-  { id: 'boiler', name: 'Boiler and radiators', book: 'Book a boiler repair', signs: ['Cold radiators or one room that never heats', 'Banging, knocking or hissing pipes', 'Leaks, or pressure out of range'] },
-  { id: 'thermostat', name: 'Thermostat', book: 'Book a visit', signs: ['Blank or unresponsive screen', 'Rooms never reach the setting', 'System won’t turn on or off'] },
-  { id: 'minisplit', name: 'Mini-split', book: 'Book a mini-split repair', signs: ['Not cooling or not heating', 'Water dripping from the indoor unit', 'A musty smell when it runs'] },
-  { id: 'central', name: 'Central AC', book: 'Book an AC repair', signs: ['Warm or weak air from the vents', 'Ice on the refrigerant lines', 'Unit hums but the fan won’t spin'] },
-  { id: 'rooftop', name: 'Rooftop unit', book: 'Book a rooftop unit repair', signs: ['Spaces that won’t hold temperature', 'Water leaking through the ceiling', 'Rattling, or running nonstop'] },
-]
-export const items = list.map((i) => {
-  const halo = shapes.halo[i.id] as Halo
-  return { ...i, mark: marks[i.id], halo, outline: slanted(halo, 6), spot: slanted(halo, 8) }
-})
-
-export const helpOptions = ['No heat', 'No cooling', 'Furnace', 'Boiler and radiators', 'Water heater', 'AC', 'Mini-split', 'Rooftop unit', 'Thermostat', 'Something else']
 export const estimateOptions = ['Furnace', 'Boiler', 'Water heater', 'Central AC', 'Ductless mini-split', 'Rooftop unit', 'Something else']
 
 // five stars, 20.7 apart, in a 103.5 by 15 box
 export const STARS = 'M8.90 0.00L10.69 5.43L16.41 5.46L11.80 8.84L13.54 14.29L8.90 10.95L4.26 14.29L6.00 8.84L1.39 5.46L7.11 5.43ZM29.60 0.00L31.39 5.43L37.11 5.46L32.50 8.84L34.24 14.29L29.60 10.95L24.96 14.29L26.70 8.84L22.09 5.46L27.81 5.43ZM50.30 0.00L52.09 5.43L57.81 5.46L53.20 8.84L54.94 14.29L50.30 10.95L45.66 14.29L47.40 8.84L42.79 5.46L48.51 5.43ZM71.00 0.00L72.79 5.43L78.51 5.46L73.90 8.84L75.64 14.29L71.00 10.95L66.36 14.29L68.10 8.84L63.49 5.46L69.21 5.43ZM91.70 0.00L93.49 5.43L99.21 5.46L94.60 8.84L96.34 14.29L91.70 10.95L87.06 14.29L88.80 8.84L84.19 5.46L89.91 5.43Z'
 export const reviews = [
   { big: '$150', sub: 'instead of $7,800', quote: ['“They replaced my capacitor and the furnace was back up and running.', ' … Highly recommend them if you’re looking for honest guys who know their stuff!', '”'],
-    name: 'Ibrahim I.', rest: ' had been quoted a new furnace by another company', shortRest: '', who: 'Ibrahim', pic: 'standin-1.webp', small: 'standin-1-wide.webp' },
+    name: 'Ibrahim I.', when: 'November 2026', who: 'Ibrahim', pic: 'standin-1.webp', small: 'standin-1-wide.webp' },
   { big: '90 min', sub: 'from the call to the door', quote: ['“Danny was at our place within 90 minutes after calling, quickly figured out the problem, and got the heat back on.”', '', ''],
-    name: 'Matt J.,', rest: ' furnace repair', shortRest: ' furnace repair', who: 'Matt', pic: 'standin-2.webp', small: '' },
+    name: 'Matt J.', when: 'January 2026', who: 'Matt', pic: 'standin-2.webp', small: '' },
   { big: '2+ years', sub: 'as a customer', quote: ['“They are quick to respond and are fair in their pricing.”', '', ''],
-    name: 'Midtown Square Apartments', rest: '', shortRest: '', who: 'the customer', pic: 'standin-3.webp', small: '' },
+    name: 'Midtown Square Apartments', when: 'January 2026', who: 'the customer', pic: 'standin-3.webp', small: '' },
+]
+// Google reviews, cut where the dots are. [name, month, colour, text, more text on desktop]
+export const latest: [string, string, string, string, string][] = [
+  ['Matthew S.', 'November 2026', '#00796B', 'We just had our furnace and central AC replaced, and Danny and his team were outstanding.', ' Danny took the time to walk us through our options without any pressure, explained the real differences between systems, and was straightforward on pricing.'],
+  ['Alanna M.', 'November 2026', '#7B1FA2', 'Danny is the best - he was recommended to me by my building engineer and helps with a number of buildings in the area.', ' After talking to a few other companies and getting quotes, Eco-Green by far had the best rates and was very easy and transparent to work with.'],
+  ['Riley P.', 'November 2026', '#C2410C', 'I don’t usually write reviews, but it’s refreshing to work with a business that is knowledgeable, responsive, and genuinely focused on solving the problem.', ' Danny went above and beyond, helping get my family’s heat back up and running early on a Sunday morning'],
 ]
 
 // [desktop, tablet, phone, from, to, price]

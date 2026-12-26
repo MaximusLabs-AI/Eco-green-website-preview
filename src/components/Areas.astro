@@ -2,6 +2,8 @@
 import { img, faqs, MAPS } from '../data'
 const areas = [['Park Ridge', 'Home base, on South Prospect Avenue'], ['Chicago', 'Homes, condos, high-rises and commercial roofs'], ['Chicagoland', 'Homes and businesses in the surrounding suburbs']]
 const related = [['Snowmelt and radiant heat', 'Repair and replacement'], ['Crane services', 'For rooftop unit installs'], ['Commercial HVAC', 'Rooftop repair and replacement']]
+// one photo per related service, in the same order; the crane shows first
+const shots = [['related-snowmelt.webp', 'A boiler with pumps and red tubing that heats a snowmelt system'], ['crane.webp', 'A crane set up for a rooftop unit job'], ['related-commercial.webp', 'Air conditioning units on a commercial roof']]
 ---
 <section class="areas" id="areas" data-once="map">
   <div class="areas-copy">
@@ -39,7 +41,10 @@ const related = [['Snowmelt and radiant heat', 'Repair and replacement'], ['Cran
 </section>
 
 <section class="related">
-  <div class="related-pic nm" data-wipe><img src={img('crane.webp')} alt="A crane set up for a rooftop unit job" loading="lazy" /></div>
+  <div class="related-pic nm" data-wipe data-slides role="group" aria-roledescription="carousel" aria-label="Photos of related services">
+    {shots.map(([f, alt], i) => <img src={img(f)} alt={alt} loading="lazy" class:list={[{ on: i === 1 }]} />)}
+    <div class="dots" hidden>{related.map(([n], i) => <button type="button" aria-label={`Show ${n}`} aria-pressed={i === 1 ? 'true' : 'false'}></button>)}</div>
+  </div>
   <div class="related-copy">
     <h2>Related services</h2>
     <ul>{related.map(([n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
