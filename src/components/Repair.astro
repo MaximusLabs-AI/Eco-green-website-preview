@@ -1,5 +1,5 @@
 ---
-import { img } from '../data'
+import { photo } from '../data'
 const list = [
   { name: 'Repair', pic: 'repair-rooftop.webp', alt: 'A rooftop unit EcoGreen services, with the Chicago skyline behind', text: 'We test the system, explain what we found in plain language and give you your options.', points: ['24/7 for emergencies', 'Shoe covers and mats down first', 'You see the price before work begins'], cta: 'Book a repair' },
   { name: 'Replace', pic: 'replace.webp', alt: 'A new rooftop unit in place', text: 'When repairs stop making sense, we help you choose the right system and install it cleanly.', points: ['Sized to your home, not the old unit', 'Old equipment taken away', 'We show you how it all works'], cta: 'Book a visit' },
@@ -11,7 +11,7 @@ const list = [
   <div class="cards">
     {list.map((s) => (
       <article class={`card card-${s.name.toLowerCase()}`}>
-        <img src={img(s.pic)} alt={s.alt} loading="lazy" />
+        <img {...photo(s.pic)} alt={s.alt} loading="lazy" />
         <h3><span>{s.name}</span></h3>
         <div class="card-body">
           <div><p>{s.text}</p><ul>{s.points.map((p) => <li>{p}</li>)}</ul></div>
@@ -24,7 +24,7 @@ const list = [
 
 <section class="electrical">
   <div class="elec-pic">
-    <img src={img('electrical.webp')} alt="An EcoGreen technician testing wiring on a unit" loading="lazy" />
+    <img {...photo('electrical.webp')} alt="An EcoGreen technician testing wiring on a unit" loading="lazy" />
     <svg class="d" viewBox="0 0 760 762" aria-hidden="true"><path d="M316 0H760V762H0Z" fill="#1A2228" /><path d="M280 0H316L0 762H-36Z" fill="#11F795" /></svg>
     <svg class="t" viewBox="0 0 560 562" aria-hidden="true"><path d="M233 0H560V562H0Z" fill="#1A2228" /><path d="M205 0H233L0 562H-28Z" fill="#11F795" /></svg>
     <svg class="m" viewBox="0 0 392 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70L392 0V70Z" fill="#1A2228" /><path d="M0 54L392 -14V2L0 70Z" fill="#11F795" /></svg>

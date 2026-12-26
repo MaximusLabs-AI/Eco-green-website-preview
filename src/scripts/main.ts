@@ -206,8 +206,10 @@ for (const row of $$('[data-swipe]')) {
     if (pos) { const n = index(); [...pos.children].forEach((c, i) => c.classList.toggle('on', i === n)) }
   }
   const go = (by: number) => {
-    const s = starts(); const now = row.scrollLeft
-    const to = by > 0 ? s.find((x) => x > now + 4) : [...s].reverse().find((x) => x < now - 4)
+    const s = starts().sort((a, b) => a - b); const now = row.scrollLeft
+    // the small work photos move a screen at a time, other rows one card
+    const far = name === 'work' ? row.clientWidth - 50 : 0
+    const to = by > 0 ? s.findLast((x) => x > now + 4 && x <= now + far) ?? s.find((x) => x > now + 4) : s.find((x) => x < now - 4 && x >= now - far) ?? s.findLast((x) => x < now - 4)
     if (to === undefined) return
     cancelAnimationFrame(moving)
     if (!motion) { row.scrollLeft = to; return }
@@ -258,10 +260,7 @@ document.addEventListener('click', (e) => {
   const ask = (e.target as Element).closest<HTMLElement>('[data-for]')?.dataset.for
   if (ask) $<HTMLSelectElement>('select[name="for"]').value = ask
 })
-{
-  const s = $<HTMLSelectElement>('[data-blank-on-phone]')
-  if (phone.matches) s.selectedIndex = 0
-}
+if (phone.matches) $<HTMLSelectElement>('select[name="for"]').selectedIndex = 0
 
 /* ---- a service opens a small booking form right there, so the visitor keeps their place ---- */
 {
@@ -277,7 +276,7 @@ document.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return
       e.preventDefault()
       // the chosen service stays green behind the form and after it closes
-      if (a.closest('.rows')) $$('.rows a').forEach((r) => r.classList.toggle('on', r === a))
+      if (a.closest('.rows')) $$('.rows a').forEach((r) => { r.classList.toggle('on', r === a); r.classList.toggle('picked', r === a) })
       $('h2', card).textContent = a.dataset.ask!; $<HTMLInputElement>('[name="service"]', form).value = a.dataset.ask!
       $('[data-note]', form).hidden = true; $$('[aria-invalid]', form).forEach((i) => i.removeAttribute('aria-invalid'))
       // the space of the scrollbar is kept, so nothing behind shifts
@@ -306,9 +305,9 @@ document.addEventListener('click', (e) => {
 
 /* ---- floating island ---- */
 {
-  const island = $('[data-island]'); const button = $('.island-button', island); const card = $('[data-island-card]')
+  const island = $('[data-island]'); const button = $('.island-button', island); const card = $('[data-island-card]'); const call = $('.call-bar a', island)
   const covered = new Set<Element>(); let past = false; let shown = false
-  const ring = () => { if (!motion) return; button.classList.remove('ring'); void button.offsetWidth; button.classList.add('ring') }
+  const ring = () => { if (!motion) return; for (const b of [button, call]) { b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring') } }
   const toggle = (on: boolean) => { card.hidden = !on; button.setAttribute('aria-expanded', String(on)) }
   const update = () => {
     const on = past && covered.size === 0

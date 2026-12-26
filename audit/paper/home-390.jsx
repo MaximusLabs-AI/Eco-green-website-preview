@@ -101,28 +101,22 @@
     </div>
   </div>
   <div layer-name="2 Heating or cooling" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', overflow: 'clip', position: 'relative', width: '390px' }}>
-    <div layer-name="Heating or cooling" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '28px', paddingInline: '20px', paddingTop: '56px', position: 'relative' }}>
-      <h2 style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Josefin Sans", system-ui', fontSize: '42px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '46px' }}>
+    <div layer-name="Heating or cooling" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '20px', paddingInline: '20px', paddingTop: '44px' }}>
+      <h2 style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Josefin Sans", system-ui', fontSize: '34px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '38px' }}>
         Heating or cooling?
       </h2>
       <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
         Choose one and see what we repair, install and service.
       </p>
-      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <div layer-name="Heating button" style={{ backgroundColor: '#11F795', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '88px', justifyContent: 'center', paddingLeft: '18px', paddingRight: '14px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '28px', fontWeight: 700, lineHeight: '34px' }}>
+      <div style={{ boxSizing: 'border-box', display: 'flex', gap: '10px' }}>
+        <div layer-name="Heating button" style={{ alignItems: 'center', backgroundColor: '#11F795', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '60px', justifyContent: 'center', width: '170px' }}>
+          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '24px', fontWeight: 700, lineHeight: '30px' }}>
             Heating
           </p>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Open Sans", system-ui', fontSize: '15px', fontWeight: 600, lineHeight: '22px' }}>
-            Furnaces, boilers, water heaters
-          </p>
         </div>
-        <div layer-name="Cooling button" style={{ backgroundColor: '#FFFFFF', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '88px', justifyContent: 'center', paddingLeft: '18px', paddingRight: '14px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '28px', fontWeight: 700, lineHeight: '34px' }}>
+        <div layer-name="Cooling button" style={{ alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '60px', justifyContent: 'center', width: '170px' }}>
+          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '24px', fontWeight: 700, lineHeight: '30px' }}>
             Cooling
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Open Sans", system-ui', fontSize: '15px', fontWeight: 600, lineHeight: '22px' }}>
-            Central AC, mini-splits, rooftop units
           </p>
         </div>
       </div>
@@ -136,39 +130,39 @@
         Call (847) 858-2381
       </p>
     </div>
-    <p layer-name="Tag, Furnace" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '76.86px', paddingLeft: '6px', position: 'absolute', top: '989.75px', whiteSpace: 'nowrap', width: '66.34px' }}>
+    <p layer-name="Tag, Furnace" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '76.86px', paddingLeft: '6px', position: 'absolute', top: '775.75px', whiteSpace: 'nowrap', width: '66.34px' }}>
       <span style={{ boxSizing: 'border-box', color: '#1A2228', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '13px', fontWeight: 700, lineHeight: '22px', whiteSpace: 'pre' }}>
         Furnace
       </span>
     </p>
-    <p layer-name="Tag, Water heater" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '152.02px', paddingLeft: '6px', position: 'absolute', top: '989.75px', whiteSpace: 'nowrap', width: '100.33px' }}>
+    <p layer-name="Tag, Water heater" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '152.02px', paddingLeft: '6px', position: 'absolute', top: '775.75px', whiteSpace: 'nowrap', width: '100.33px' }}>
       <span style={{ boxSizing: 'border-box', color: '#1A2228', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '13px', fontWeight: 700, lineHeight: '22px', whiteSpace: 'pre' }}>
         Water heater
       </span>
     </p>
-    <p layer-name="Tag, Boiler" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '268.2px', paddingLeft: '6px', position: 'absolute', top: '989.75px', whiteSpace: 'nowrap', width: '52.31px' }}>
+    <p layer-name="Tag, Boiler" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '268.2px', paddingLeft: '6px', position: 'absolute', top: '775.75px', whiteSpace: 'nowrap', width: '52.31px' }}>
       <span style={{ boxSizing: 'border-box', color: '#1A2228', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '13px', fontWeight: 700, lineHeight: '22px', whiteSpace: 'pre' }}>
         Boiler
       </span>
     </p>
-    <p layer-name="Tag, Radiator" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '276.59px', paddingLeft: '6px', position: 'absolute', top: '845.75px', whiteSpace: 'nowrap', width: '70.08px' }}>
+    <p layer-name="Tag, Radiator" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '276.59px', paddingLeft: '6px', position: 'absolute', top: '631.75px', whiteSpace: 'nowrap', width: '70.08px' }}>
       <span style={{ boxSizing: 'border-box', color: '#1A2228', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '13px', fontWeight: 700, lineHeight: '22px', whiteSpace: 'pre' }}>
         Radiator
       </span>
     </p>
-    <p layer-name="Tag, Thermostat" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '141.32px', paddingLeft: '6px', position: 'absolute', top: '792.47px', whiteSpace: 'nowrap', width: '90.08px' }}>
+    <p layer-name="Tag, Thermostat" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '141.32px', paddingLeft: '6px', position: 'absolute', top: '578.47px', whiteSpace: 'nowrap', width: '90.08px' }}>
       <span style={{ boxSizing: 'border-box', color: '#1A2228', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '13px', fontWeight: 700, lineHeight: '22px', whiteSpace: 'pre' }}>
         Thermostat
       </span>
     </p>
-    <p layer-name="Tag, Mini split" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '257.16px', paddingLeft: '6px', position: 'absolute', top: '606.72px', whiteSpace: 'nowrap', width: '74.39px' }}>
+    <p layer-name="Tag, Mini split" style={{ backgroundColor: '#FFFFFF', borderColor: '#1A2228', borderRadius: '6px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', height: '24px', left: '257.16px', paddingLeft: '6px', position: 'absolute', top: '392.72px', whiteSpace: 'nowrap', width: '74.39px' }}>
       <span style={{ boxSizing: 'border-box', color: '#1A2228', display: 'block', fontFamily: '"Open Sans", system-ui', fontSize: '13px', fontWeight: 700, lineHeight: '22px', whiteSpace: 'pre' }}>
         Mini split
       </span>
     </p>
   </div>
   <div layer-name="3 Our services" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: '390px' }}>
-    <div layer-name="Heading" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '36px', paddingInline: '20px', paddingTop: '56px' }}>
+    <div layer-name="Heading" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '28px', paddingInline: '20px', paddingTop: '48px' }}>
       <h2 style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '44px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '48px' }}>
         Our services
       </h2>
@@ -177,8 +171,8 @@
       </p>
     </div>
     <div layer-name="Heating" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', position: 'relative', width: '390px' }}>
-      <img style={{ backgroundImage: 'url(paper:3AG6JAPVH5H1FY569W8CK3TG0Q.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '280px', objectPosition: '50% 45%', width: '390px' }} />
-      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '44px', paddingInline: '20px', paddingTop: '58px' }}>
+      <img style={{ backgroundImage: 'url(paper:3AG6JAPVH5H1FY569W8CK3TG0Q.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '220px', objectPosition: '50% 45%', width: '390px' }} />
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', paddingBottom: '36px', paddingInline: '20px', paddingTop: '58px' }}>
         <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
           Furnaces, boilers and water heaters, repaired fast when they quit, installed right when it’s time to replace.
         </p>
@@ -222,7 +216,7 @@
           </p>
         </div>
       </div>
-      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '76px', left: '0px', paddingLeft: '20px', position: 'absolute', top: '242px', width: '250px' }}>
+      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '76px', left: '0px', paddingLeft: '20px', position: 'absolute', top: '182px', width: '250px' }}>
         <svg width="250" height="76" viewBox="0 0 250 76" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '0px', top: '0px', width: '250px', height: '76px', display: 'inline-block' }}>
           <path d="M0 0H250L220 76H0Z" fill="#11F795" />
         </svg>
@@ -234,8 +228,8 @@
       </div>
     </div>
     <div layer-name="Cooling" style={{ backgroundColor: '#1A2228', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', position: 'relative', width: '390px' }}>
-      <img style={{ backgroundImage: 'url(paper:5ZKJGMD0X0MNNAFS295VNRHB8J.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '280px', width: '390px' }} />
-      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '44px', paddingInline: '20px', paddingTop: '58px' }}>
+      <img style={{ backgroundImage: 'url(paper:5ZKJGMD0X0MNNAFS295VNRHB8J.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '220px', width: '390px' }} />
+      <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', paddingBottom: '36px', paddingInline: '20px', paddingTop: '58px' }}>
         <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
           Central AC, ductless mini-splits and commercial rooftop units, from a single condo to a high-rise roof.
         </p>
@@ -279,7 +273,7 @@
           </p>
         </div>
       </div>
-      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '76px', left: '0px', paddingLeft: '20px', position: 'absolute', top: '242px', width: '250px' }}>
+      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '76px', left: '0px', paddingLeft: '20px', position: 'absolute', top: '182px', width: '250px' }}>
         <svg width="250" height="76" viewBox="0 0 250 76" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '0px', top: '0px', width: '250px', height: '76px', display: 'inline-block' }}>
           <path d="M0 0H250L220 76H0Z" fill="#11F795" />
         </svg>
@@ -337,7 +331,7 @@
         </div>
       </div>
     </div>
-    <div layer-name="24/7, small block" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '88px', paddingInline: '20px', paddingTop: '44px' }}>
+    <div layer-name="24/7, small block" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '52px', paddingInline: '20px', paddingTop: '44px' }}>
       <p style={{ boxSizing: 'border-box' }}>
         <span style={{ boxSizing: 'border-box', color: '#FFFFFF', display: 'inline-block', fontFamily: '"Josefin Sans", system-ui', fontSize: '31px', fontWeight: 700, lineHeight: '36px', whiteSpace: 'pre-wrap' }}>
           No heat? No cooling?<br />We answer 24/7.
@@ -390,12 +384,12 @@
       </div>
     </div>
   </div>
-  <div layer-name="4 Repair, replace, maintain" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', paddingBlock: '64px', paddingInline: '20px', width: '390px' }}>
+  <div layer-name="4 Repair, replace, maintain" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', paddingBlock: '52px', paddingInline: '20px', width: '390px' }}>
     <h2 style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
       Repair it, replace it or keep it running
     </h2>
     <div layer-name="Repair" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', position: 'relative', width: '350px' }}>
-      <img style={{ backgroundImage: 'url(paper:44ZDN12G47AS6YRGYJV74CYZQN.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '230px', objectPosition: '30% 60%', width: '350px' }} />
+      <img style={{ backgroundImage: 'url(paper:44ZDN12G47AS6YRGYJV74CYZQN.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '170px', objectPosition: '30% 60%', width: '350px' }} />
       <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '22px', paddingInline: '22px', paddingTop: '48px' }}>
         <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
           We test the system, explain what we found in plain language and give you your options.
@@ -423,7 +417,7 @@
           </p>
         </div>
       </div>
-      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '66px', left: '0px', paddingLeft: '22px', position: 'absolute', top: '196px', width: '220px' }}>
+      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '66px', left: '0px', paddingLeft: '22px', position: 'absolute', top: '136px', width: '220px' }}>
         <svg width="220" height="66" viewBox="0 0 220 66" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '0px', top: '0px', width: '220px', height: '66px', display: 'inline-block' }}>
           <path d="M0 0H220L194 66H0Z" fill="#11F795" />
         </svg>
@@ -435,7 +429,7 @@
       </div>
     </div>
     <div layer-name="Replace" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', position: 'relative', width: '350px' }}>
-      <img style={{ backgroundImage: 'url(paper:14ZE10J45Q5VJGRGYAJ5WDZDJD.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '230px', objectPosition: '50% 60%', width: '350px' }} />
+      <img style={{ backgroundImage: 'url(paper:14ZE10J45Q5VJGRGYAJ5WDZDJD.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '170px', objectPosition: '50% 60%', width: '350px' }} />
       <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '22px', paddingInline: '22px', paddingTop: '48px' }}>
         <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
           When repairs stop making sense, we help you choose the right system and install it cleanly.
@@ -463,7 +457,7 @@
           </p>
         </div>
       </div>
-      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '66px', left: '0px', paddingLeft: '22px', position: 'absolute', top: '196px', width: '220px' }}>
+      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '66px', left: '0px', paddingLeft: '22px', position: 'absolute', top: '136px', width: '220px' }}>
         <svg width="220" height="66" viewBox="0 0 220 66" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '0px', top: '0px', width: '220px', height: '66px', display: 'inline-block' }}>
           <path d="M0 0H220L194 66H0Z" fill="#11F795" />
         </svg>
@@ -475,7 +469,7 @@
       </div>
     </div>
     <div layer-name="Maintain" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', position: 'relative', width: '350px' }}>
-      <img style={{ backgroundImage: 'url(paper:7J86C6ZSQ5DGHHMA802Y7CTN5B.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '230px', objectPosition: '50% 75%', width: '350px' }} />
+      <img style={{ backgroundImage: 'url(paper:7J86C6ZSQ5DGHHMA802Y7CTN5B.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '170px', objectPosition: '50% 75%', width: '350px' }} />
       <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '22px', paddingInline: '22px', paddingTop: '48px' }}>
         <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
           A yearly check catches worn parts before they fail.
@@ -503,7 +497,7 @@
           </p>
         </div>
       </div>
-      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '66px', left: '0px', paddingLeft: '22px', position: 'absolute', top: '196px', width: '220px' }}>
+      <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', height: '66px', left: '0px', paddingLeft: '22px', position: 'absolute', top: '136px', width: '220px' }}>
         <svg width="220" height="66" viewBox="0 0 220 66" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '0px', top: '0px', width: '220px', height: '66px', display: 'inline-block' }}>
           <path d="M0 0H220L194 66H0Z" fill="#11F795" />
         </svg>
@@ -516,14 +510,14 @@
     </div>
   </div>
   <div layer-name="5 Electrical side" style={{ backgroundColor: 'var(--color-ink)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: '390px' }}>
-    <div style={{ boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '280px', position: 'relative', width: '390px' }}>
-      <img style={{ backgroundImage: 'url(paper:4W04B3PP6DR8KG82BYCFGDB2PF.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '280px', width: '390px' }} />
-      <svg width="392" height="70" viewBox="0 0 392 70" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '-1px', top: '212px', display: 'inline-block', width: '392px', height: '70px' }}>
+    <div style={{ boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '220px', position: 'relative', width: '390px' }}>
+      <img style={{ backgroundImage: 'url(paper:4W04B3PP6DR8KG82BYCFGDB2PF.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '220px', width: '390px' }} />
+      <svg width="392" height="70" viewBox="0 0 392 70" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', left: '-1px', top: '152px', display: 'inline-block', width: '392px', height: '70px' }}>
         <path d="M0 70L392 0V70Z" fill="#1A2228" />
         <path d="M0 54L392 -14V2L0 70Z" fill="#11F795" />
       </svg>
     </div>
-    <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '18px', paddingBottom: '60px', paddingInline: '20px', paddingTop: '24px' }}>
+    <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '18px', paddingBottom: '48px', paddingInline: '20px', paddingTop: '24px' }}>
       <h2 style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Josefin Sans", system-ui', fontSize: '36px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '40px' }}>
         The electrical side of heating and cooling
       </h2>
@@ -536,7 +530,7 @@
     </div>
   </div>
   <div layer-name="6 About us" style={{ backgroundColor: '#2B363E', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: '390px' }}>
-    <div style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '40px', paddingInline: '20px', paddingTop: '60px' }}>
+    <div style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '40px', paddingInline: '20px', paddingTop: '52px' }}>
       <h2 style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '30px', fontWeight: 700, lineHeight: '36px' }}>
         About us
       </h2>
@@ -599,7 +593,7 @@
       </div>
     </div>
   </div>
-  <div layer-name="7 Our work, one grid" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '32px', paddingBlock: '64px', paddingInline: '20px', width: '390px' }}>
+  <div layer-name="7 Our work, one grid" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', overflow: 'clip', paddingBlock: '52px', paddingInline: '20px', width: '390px' }}>
     <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <h2 style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
         On the job across Chicagoland
@@ -608,129 +602,147 @@
         Rooftop units, condensers and controls, furnaces and water heaters, on homes and commercial buildings.
       </p>
     </div>
-    <div layer-name="Grid, 11 kinds of work" style={{ boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', gap: '10px', width: '350px' }}>
-      <div layer-name="Furnace" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:6KXATKRBTPJ5C3P4QX0HVSX690.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 40%', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Furnace
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
+    <div layer-name="Grid, 11 kinds of work" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px', overflow: 'clip', width: '370px' }}>
+      <div layer-name="Top row" style={{ boxSizing: 'border-box', display: 'flex', gap: '10px', width: '370px' }}>
+        <div layer-name="Furnace" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:6KXATKRBTPJ5C3P4QX0HVSX690.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 40%', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Furnace
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
+        </div>
+        <div layer-name="Crane services" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '322px' }}>
+          <img style={{ backgroundImage: 'url(paper:6T0QM16KMS5HBT5BFGFDB6256Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 60%', width: '322px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px', width: '322px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Crane services
+            </p>
+          </div>
+        </div>
+        <div layer-name="Mini split" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:6XMV5KRY82EYCFAFQ3PJRNNVVG.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 45%', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Mini split
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
+        </div>
+        <div layer-name="Residential rooftop" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:67KHJKNJZ0K6F0Z11DGASWGGB6.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '60% 50%', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Residential rooftop
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
+        </div>
+        <div layer-name="Rooftop installations" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:4ATDGCJVJQYJ6Z5ET8T7B7YF0N.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Rooftop installations
+            </p>
+          </div>
         </div>
       </div>
-      <div layer-name="Air conditioner" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:3WCMQEE4190BDS9ZF6KWM836MK.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Air conditioner
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
+      <div layer-name="Bottom row" style={{ boxSizing: 'border-box', display: 'flex', gap: '10px', width: '370px' }}>
+        <div layer-name="Air conditioner" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:3WCMQEE4190BDS9ZF6KWM836MK.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Air conditioner
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
         </div>
-      </div>
-      <div layer-name="Crane services" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '350px' }}>
-        <img style={{ backgroundImage: 'url(paper:6T0QM16KMS5HBT5BFGFDB6256Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 60%', width: '350px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '60px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Crane services
-          </p>
+        <div layer-name="Tankless water heater" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:465621FTPXN3DKWGAWDXHDBG4K.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Tankless water heater
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
         </div>
-      </div>
-      <div layer-name="Tankless water heater" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:465621FTPXN3DKWGAWDXHDBG4K.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Tankless water heater
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
+        <div layer-name="Boiler" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:0Y46G2PTGX5K3ZCEARRCH9A91Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 40%', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Boiler
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
         </div>
-      </div>
-      <div layer-name="Boiler" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:0Y46G2PTGX5K3ZCEARRCH9A91Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 40%', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Boiler
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
+        <div layer-name="Controls and automation" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:4W04B3PP6DR8KG82BYCFGDB2PF.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Controls and automation
+            </p>
+          </div>
         </div>
-      </div>
-      <div layer-name="Mini split" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:6XMV5KRY82EYCFAFQ3PJRNNVVG.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '50% 45%', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Mini split
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
+        <div layer-name="Commercial rooftop" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:5JZ744ENKD3JNVM8CG1ZZ7B12K.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Commercial rooftop
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
         </div>
-      </div>
-      <div layer-name="Controls and automation" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:4W04B3PP6DR8KG82BYCFGDB2PF.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Controls and automation
-          </p>
-        </div>
-      </div>
-      <div layer-name="Residential rooftop" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:67KHJKNJZ0K6F0Z11DGASWGGB6.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '60% 50%', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Residential rooftop
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
-        </div>
-      </div>
-      <div layer-name="Commercial rooftop" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:5JZ744ENKD3JNVM8CG1ZZ7B12K.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Commercial rooftop
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
-        </div>
-      </div>
-      <div layer-name="Rooftop installations" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:4ATDGCJVJQYJ6Z5ET8T7B7YF0N.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Rooftop installations
-          </p>
-        </div>
-      </div>
-      <div layer-name="Snowmelt and radiant heat" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, width: '170px' }}>
-        <img style={{ backgroundImage: 'url(paper:6TWPGBPXMHHJBM53B8CDZBJX1Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '40% 50%', width: '170px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
-          <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
-            Snowmelt and radiant heat
-          </p>
-          <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '14px', lineHeight: '19px' }}>
-            Repair and replacement
-          </p>
+        <div layer-name="Snowmelt and radiant heat" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: 'fit-content', width: '156px' }}>
+          <img style={{ backgroundImage: 'url(paper:6TWPGBPXMHHJBM53B8CDZBJX1Z.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '140px', objectPosition: '40% 50%', width: '156px' }} />
+          <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, gap: '2px', height: '106px', justifyContent: 'center', paddingLeft: '12px', paddingRight: '8px' }}>
+            <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '21px' }}>
+              Snowmelt and radiant heat
+            </p>
+            <p style={{ boxSizing: 'border-box', color: '#46545E', fontFamily: '"Open Sans", system-ui', fontSize: '15px', lineHeight: '20px' }}>
+              Repair and replacement
+            </p>
+          </div>
         </div>
       </div>
     </div>
-    <div style={{ alignItems: 'center', backgroundColor: '#1A2228', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '54px', justifyContent: 'center' }}>
-      <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 700, lineHeight: '25px' }}>
-        See more of our work on Facebook
-      </p>
+    <div layer-name="Facebook and arrows" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', gap: '10px', width: '350px' }}>
+      <div style={{ alignItems: 'center', backgroundColor: '#1A2228', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flex: 1, flexBasis: '0%', flexGrow: '1', height: '52px', justifyContent: 'center' }}>
+        <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 700, lineHeight: '25px' }}>
+          More on Facebook
+        </p>
+      </div>
+      <div style={{ boxSizing: 'border-box', display: 'flex', gap: '10px' }}>
+        <div style={{ alignItems: 'center', backgroundColor: '#EDF1F3', borderColor: '#1A2228', borderRadius: '8px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '52px', justifyContent: 'center', width: '52px' }}>
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style={{ display: 'inline-block', width: '22px', height: '22px', flexShrink: 0 }}>
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="#1A2228" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <div style={{ alignItems: 'center', backgroundColor: '#1A2228', borderColor: '#1A2228', borderRadius: '8px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '52px', justifyContent: 'center', width: '52px' }}>
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style={{ display: 'inline-block', width: '22px', height: '22px', flexShrink: 0 }}>
+            <path d="M9 5l7 7-7 7" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
   <div layer-name="8 Award-winning service" style={{ backgroundColor: '#1A2228', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: '390px' }}>
-    <img style={{ backgroundImage: 'url(paper:2YPZ033JM3NJEYD7Z8Z69EQD35.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '440px', objectPosition: '50% 40%', width: '390px' }} />
-    <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', paddingBottom: '56px', paddingInline: '20px', paddingTop: '44px' }}>
+    <img style={{ backgroundImage: 'url(paper:2YPZ033JM3NJEYD7Z8Z69EQD35.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: 0, height: '340px', objectPosition: '50% 40%', width: '390px' }} />
+    <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', paddingBottom: '48px', paddingInline: '20px', paddingTop: '44px' }}>
       <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <h2 style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
           Award-winning HVAC service
@@ -778,7 +790,7 @@
       </div>
     </div>
   </div>
-  <div layer-name="9 Google reviews" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', overflow: 'clip', paddingBlock: '64px', paddingLeft: '20px', width: '390px' }}>
+  <div layer-name="9 Google reviews" style={{ backgroundColor: '#EDF1F3', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px', overflow: 'clip', paddingBlock: '52px', paddingLeft: '20px', width: '390px' }}>
     <h2 style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px', width: '350px' }}>
       What our customers say
     </h2>
@@ -815,9 +827,9 @@
       </div>
     </div>
     <div layer-name="Photo reviews" style={{ boxSizing: 'border-box', display: 'flex', gap: '12px', width: '370px' }}>
-      <div layer-name="Google review, Ibrahim I." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '616px', overflow: 'clip', width: '312px' }}>
-        <img style={{ backgroundImage: 'url(paper:2NAKZKCM9G3EH0TK5Q5T4RHMRT.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '200px', width: '312px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '416px', justifyContent: 'space-between', padding: '20px' }}>
+      <div layer-name="Google review, Ibrahim I." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '570px', overflow: 'clip', width: '312px' }}>
+        <img style={{ backgroundImage: 'url(paper:2NAKZKCM9G3EH0TK5Q5T4RHMRT.jpg)', backgroundPosition: '50%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '170px', width: '312px' }} />
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '400px', justifyContent: 'space-between', padding: '20px' }}>
           <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', gap: '10px', justifyContent: 'space-between' }}>
             <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 700, lineHeight: '25px' }}>
@@ -857,9 +869,9 @@
           </p>
         </div>
       </div>
-      <div layer-name="Google review, Matt J." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '616px', overflow: 'clip', width: '312px' }}>
-        <img style={{ backgroundImage: 'url(paper:3P4MADPCGH02VPWZAC6C5CJE3F.jpg)', backgroundPosition: '50% 8%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '200px', objectPosition: '50% 25%', width: '312px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '416px', justifyContent: 'space-between', padding: '20px' }}>
+      <div layer-name="Google review, Matt J." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '570px', overflow: 'clip', width: '312px' }}>
+        <img style={{ backgroundImage: 'url(paper:3P4MADPCGH02VPWZAC6C5CJE3F.jpg)', backgroundPosition: '50% 8%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '170px', objectPosition: '50% 25%', width: '312px' }} />
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '400px', justifyContent: 'space-between', padding: '20px' }}>
           <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', gap: '10px', justifyContent: 'space-between' }}>
             <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 700, lineHeight: '25px' }}>
@@ -899,9 +911,9 @@
           </p>
         </div>
       </div>
-      <div layer-name="Google review, Midtown Square Apartments" style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '616px', overflow: 'clip', width: '312px' }}>
-        <img style={{ backgroundImage: 'url(paper:4DNT5J9JBTGZREASK33HGK5ZX8.jpg)', backgroundPosition: '50% 10%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '200px', objectPosition: '50% 30%', width: '312px' }} />
-        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '416px', justifyContent: 'space-between', padding: '20px' }}>
+      <div layer-name="Google review, Midtown Square Apartments" style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', height: '570px', overflow: 'clip', width: '312px' }}>
+        <img style={{ backgroundImage: 'url(paper:4DNT5J9JBTGZREASK33HGK5ZX8.jpg)', backgroundPosition: '50% 10%', backgroundSize: 'cover', boxSizing: 'border-box', display: 'block', flexShrink: '0', height: '170px', objectPosition: '50% 30%', width: '312px' }} />
+        <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: 0, height: '400px', justifyContent: 'space-between', padding: '20px' }}>
           <div style={{ alignItems: 'start', boxSizing: 'border-box', display: 'flex', gap: '10px', justifyContent: 'space-between' }}>
             <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <p style={{ boxSizing: 'border-box', color: '#1A2228', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 700, lineHeight: '25px' }}>
@@ -967,8 +979,8 @@
         </div>
       </div>
     </div>
-    <div layer-name="Latest Google reviews" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '12px', width: '350px' }}>
-      <div layer-name="Matthew S." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px', padding: '20px' }}>
+    <div layer-name="Latest Google reviews" style={{ boxSizing: 'border-box', display: 'flex', gap: '12px', overflow: 'clip', width: '370px' }}>
+      <div layer-name="Matthew S." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', padding: '20px', width: '312px' }}>
         <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', gap: '12px' }}>
           <div style={{ alignItems: 'center', backgroundColor: '#00796B', borderRadius: '22px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '44px', justifyContent: 'center', width: '44px' }}>
             <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '20px', fontWeight: 600, lineHeight: '31px' }}>
@@ -1004,7 +1016,7 @@
           More
         </p>
       </div>
-      <div layer-name="Alanna M." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px', padding: '20px' }}>
+      <div layer-name="Alanna M." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', padding: '20px', width: '312px' }}>
         <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', gap: '12px' }}>
           <div style={{ alignItems: 'center', backgroundColor: '#7B1FA2', borderRadius: '22px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '44px', justifyContent: 'center', width: '44px' }}>
             <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '20px', fontWeight: 600, lineHeight: '31px' }}>
@@ -1040,7 +1052,7 @@
           More
         </p>
       </div>
-      <div layer-name="Riley P." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px', padding: '20px' }}>
+      <div layer-name="Riley P." style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', gap: '10px', padding: '20px', width: '312px' }}>
         <div style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', gap: '12px' }}>
           <div style={{ alignItems: 'center', backgroundColor: '#C2410C', borderRadius: '22px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '44px', justifyContent: 'center', width: '44px' }}>
             <p style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Open Sans", system-ui', fontSize: '20px', fontWeight: 600, lineHeight: '31px' }}>
@@ -1078,7 +1090,7 @@
       </div>
     </div>
   </div>
-  <div layer-name="10 Pricing" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', overflow: 'clip', paddingBlock: '64px', paddingInline: '20px', width: '390px' }}>
+  <div layer-name="10 Pricing" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '24px', overflow: 'clip', paddingBlock: '52px', paddingInline: '20px', width: '390px' }}>
     <h2 style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
       What a repair usually costs
     </h2>
@@ -1173,7 +1185,7 @@
     </div>
   </div>
   <div layer-name="11 Areas and map" style={{ backgroundColor: '#1A2228', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', width: '390px' }}>
-    <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '26px', paddingBottom: '28px', paddingInline: '20px', paddingTop: '64px' }}>
+    <div style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '22px', paddingBottom: '28px', paddingInline: '20px', paddingTop: '52px' }}>
       <h2 style={{ boxSizing: 'border-box', color: '#FFFFFF', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
         Areas we serve
       </h2>
@@ -1215,7 +1227,7 @@
       </svg>
     </div>
   </div>
-  <div layer-name="12 FAQ" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', overflow: 'clip', paddingBlock: '64px', paddingInline: '20px', width: '390px' }}>
+  <div layer-name="12 FAQ" style={{ backgroundColor: '#FFFFFF', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', overflow: 'clip', paddingBlock: '52px', paddingInline: '20px', width: '390px' }}>
     <h2 style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Josefin Sans", system-ui', fontSize: '38px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: '42px' }}>
       Common questions
     </h2>
@@ -1343,7 +1355,14 @@
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '16px', fontWeight: 600, lineHeight: '23px' }}>
             What would you like an estimate for?
           </p>
-          <div style={{ borderColor: 'var(--color-field)', borderRadius: '8px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', flexShrink: 0, height: '50px' }} />
+          <div layer-name="Choose one" style={{ alignItems: 'center', borderColor: 'var(--color-field)', borderRadius: '8px', borderStyle: 'solid', borderWidth: '1px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '50px', justifyContent: 'space-between', paddingInline: '14px' }}>
+            <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '16px', lineHeight: '25px' }}>
+              Choose one
+            </p>
+            <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: '0', display: 'inline-block', width: '14px', height: '14px' }}>
+              <path d="M2 4l4 4 4-4" fill="none" stroke="#1A2228" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
         <div style={{ alignItems: 'center', backgroundColor: 'var(--color-mint)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '56px', justifyContent: 'center' }}>
           <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '18px', fontWeight: 700, lineHeight: '26px' }}>
@@ -1394,13 +1413,20 @@
       © 2026 Eco-Green Heating &amp; Cooling
     </p>
   </div>
-  <div layer-name="Floating island, fixed bottom right" style={{ alignItems: 'center', backgroundColor: 'var(--color-ink)', borderColor: '#46535D', borderRadius: '14px', borderStyle: 'solid', borderWidth: '1px', boxShadow: '#10161B47 0px 10px 24px', boxSizing: 'border-box', display: 'flex', gap: '10px', height: '56px', left: '144px', paddingLeft: '16px', paddingRight: '18px', position: 'absolute', top: '5170px' }}>
-    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" layer-name="Ringing phone" style={{ flexShrink: '0', display: 'inline-block', width: '24px', height: '24px' }}>
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#11F795" />
-      <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94" fill="none" stroke="#11F795" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-    <p style={{ boxSizing: 'border-box', color: 'var(--color-white)', fontFamily: '"Open Sans", system-ui', fontSize: '17px', fontWeight: 700, lineHeight: '24px', whiteSpace: 'pre' }}>
-      Book a Call — 24/7
-    </p>
+  <div layer-name="Call bar, fixed at the bottom" style={{ backgroundColor: 'var(--color-ink)', borderTopColor: '#46535D', borderTopStyle: 'solid', borderTopWidth: '1px', boxSizing: 'border-box', display: 'flex', gap: '10px', left: '0px', paddingBlock: '10px', paddingInline: '20px', position: 'absolute', top: '2318px', width: '390px' }}>
+    <div layer-name="Call now" style={{ alignItems: 'center', backgroundColor: 'var(--color-mint)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexGrow: '1', gap: '10px', height: '52px', justifyContent: 'center' }}>
+      <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" layer-name="Ringing phone" style={{ flexShrink: '0', display: 'inline-block', width: '22px', height: '22px' }}>
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#1A2228" />
+        <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94" fill="none" stroke="#1A2228" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '17px', fontWeight: 700, lineHeight: '26px' }}>
+        Call now
+      </p>
+    </div>
+    <div layer-name="Book a visit" style={{ alignItems: 'center', backgroundColor: 'var(--color-white)', borderRadius: '8px', boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexGrow: '1', height: '52px', justifyContent: 'center' }}>
+      <p style={{ boxSizing: 'border-box', color: 'var(--color-ink)', fontFamily: '"Open Sans", system-ui', fontSize: '17px', fontWeight: 700, lineHeight: '26px' }}>
+        Book a visit
+      </p>
+    </div>
   </div>
 </div>

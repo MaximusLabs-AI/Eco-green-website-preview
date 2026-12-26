@@ -74,7 +74,7 @@ const measure = ([rootSel, skip]) => {
     const src = i.tagName === 'IMG' ? (i.currentSrc || i.src) : ''; const bg = getComputedStyle(i).backgroundImage
     const url = bg.startsWith('url') ? bg : src
     if (!url || i.closest('.scene') || !seen(i) || (skip && i.closest(skip))) continue
-    const name = url.match(/([\w-]+)\.\w+["')]*$/)?.[1]?.replace(/-s$/, ''); if (url.includes('/house/')) continue
+    const name = url.match(/([\w-]+)\.\w+["')]*$/)?.[1]?.replace(/-[sm]$/, ''); if (url.includes('/house/')) continue
     const r = i.getBoundingClientRect(); const c = clipOf(i); if (!inside(r, c)) { beyond++; continue }
     const L = Math.max(r.left, c[0]); const T = Math.max(r.top, c[1])
     pics.push({ name, x: L - o.left, y: T - o.top, w: Math.min(r.right, c[2]) - L, h: Math.min(r.bottom, c[3]) - T })
@@ -168,7 +168,9 @@ const issues = []; const totals = {}; const notes = []
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe' })
 const open = async (w, h, url) => { const c = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const p = await c.newPage(); p.on('pageerror', (e) => issues.push(['Page', 'Script error', e.message, 1])); await p.goto(url, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); return p }
 const loadAll = (p) => p.evaluate(async () => { document.querySelectorAll('img').forEach((i) => { i.loading = 'eager' }); await Promise.all([...document.images].filter((i) => i.checkVisibility()).map((i) => i.decode().catch(() => {}))) })
-const paperData = async (w, name) => { const p = await open(w, 900, `${ORIGIN}/paper/${name}`); const d = await p.evaluate(measure, ['body > div', '[layer-name^="Floating island"]']); return [d, p] }
+// the floating button; on phones it is a bar across the bottom
+const ISLAND = '[layer-name^="Floating island"],[layer-name^="Call bar"]'
+const paperData = async (w, name) => { const p = await open(w, 900, `${ORIGIN}/paper/${name}`); const d = await p.evaluate(measure, ['body > div', ISLAND]); return [d, p] }
 const run = (name, list) => { totals[name] = totals[name] ?? { checks: 0, bad: 0 }; return { log: (b, kind, text, n = 1) => { totals[name].bad += n; issues.push([b, kind, text, n]) }, add: (n) => { totals[name].checks += n } } }
 // Chrome repeats the picture past 16384px, so long pages are taken in pieces
 const whole = async (p) => {
@@ -184,21 +186,21 @@ async function home(w, vh) {
   await loadAll(p)
   const build = await p.evaluate(measure, ['body', '.island,.skip,dialog,.scene svg'])
   const secs = await p.evaluate((k) => k.map((c) => { const r = document.querySelector('.' + c).getBoundingClientRect(); return [r.top + scrollY, r.height] }), Object.keys(SECTIONS))
-  const psecs = await pp.evaluate(() => [...document.querySelector('body > div').children].filter((c) => !/^Floating/.test(c.getAttribute('layer-name') ?? '')).map((c) => { const r = c.getBoundingClientRect(); return [r.top, r.height] }))
+  const psecs = await pp.evaluate(() => [...document.querySelector('body > div').children].filter((c) => !/^(Floating|Call bar)/.test(c.getAttribute('layer-name') ?? '')).map((c) => { const r = c.getBoundingClientRect(); return [r.top, r.height] }))
   Object.values(SECTIONS).forEach((s, i) => { t.add(1); if (!psecs[i] || Math.abs(psecs[i][1] - secs[i][1]) > 0.6) t.log(name, 'Different', `${s} is ${secs[i][1].toFixed(1)} high, Paper has ${psecs[i]?.[1].toFixed(1)}`) })
   if (psecs.length !== secs.length) t.log(name, 'Different', `${secs.length} sections, Paper has ${psecs.length}`)
   t.add(compare(name, paper, build, t.log))
   const shot = save(`home-${w}`, PNG.sync.write(await whole(p))); const ref = png(`home-${w}`)
-  const isl = await pp.evaluate(() => { const r = document.querySelector('[layer-name^="Floating island"]').getBoundingClientRect(); return [r.left, r.top, r.width, r.height] })
+  const isl = await pp.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.top, r.width, r.height] }, ISLAND)
   const at = (y) => Object.values(SECTIONS)[secs.findLastIndex((s) => s[0] <= y + 6)]
   t.add(pixels(name, { png: ref, dx: 0, dy: 0 }, { png: shot, dx: 0, dy: 0 }, secs.map(([top, h]) => [0, Math.round(top), w, Math.round(h)]), [[isl[0] - 36, isl[1] - 24, isl[2] + 72, isl[3] + 72]], at, t.log, await whole(pp)))
   notes.push(`${name}: ${build.beyond} words or pictures sit past the edge of the swipe rows, closed answers or menus; Paper draws ${paper.beyond}.`)
   // the island: same words, size and distance from the right edge
   const it = run(`Island ${w}`)
-  const pi = await pp.evaluate(measure, ['[layer-name^="Floating island"]', null])
+  const pi = await pp.evaluate(measure, [ISLAND, null])
   await p.evaluate(() => { document.querySelector('.services').scrollIntoView(); scrollBy(0, 100) }); await p.waitForTimeout(250)
-  const bi = await p.evaluate(measure, ['.island-button', null]); it.add(compare(`Island ${w}`, pi, bi, it.log))
-  const right = await p.evaluate(() => innerWidth - document.querySelector('.island-button').getBoundingClientRect().right)
+  const button = w === 390 ? '.call-bar' : '.island-button'; const bi = await p.evaluate(measure, [button, null]); it.add(compare(`Island ${w}`, pi, bi, it.log))
+  const right = await p.evaluate((q) => innerWidth - document.querySelector(q).getBoundingClientRect().right, button)
   it.add(3); if (Math.abs(pi.w - bi.w) > TOL || Math.abs(pi.h - bi.h) > TOL) it.log(`Island ${w}`, 'Different', `size ${bi.w.toFixed(1)} by ${bi.h}, Paper has ${pi.w.toFixed(1)} by ${pi.h}`)
   if (Math.abs(right - (w - isl[0] - isl[2])) > TOL) it.log(`Island ${w}`, 'Different', `${right.toFixed(1)} from the right edge, Paper has ${(w - isl[0] - isl[2]).toFixed(1)}`)
   if (w === 1440) {

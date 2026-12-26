@@ -1,5 +1,7 @@
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 export const img = (name: string) => `${base}img/${name}`
+// a photo with a lighter copy (-m) that phones take; desktop and tablet keep the full one
+export const photo = (f: string) => ({ src: img(f), srcset: `${img(f.replace('.webp', '-m.webp'))} 880w, ${img(f)} 1200w`, sizes: '(max-width: 767.98px) 290px, 1200px' })
 export const asset = (path: string) => `${base}${path}`
 
 export const PHONE = '(847) 858-2381'

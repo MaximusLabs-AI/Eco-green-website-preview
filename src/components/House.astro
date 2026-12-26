@@ -16,8 +16,8 @@ const seasons: { id: string; back: string; world: string; tags: Tag[] }[] = [
   <div class="house-head">
     <h2>Heating or <br class="nm" />cooling?</h2>
     <p>Choose one and see what we repair, install and service.</p>
-    <a class="choice" href="#heating" data-choose="heating" aria-current="true"><b>Heating</b><span>Furnaces, boilers, water heaters</span></a>
-    <a class="choice" href="#cooling" data-choose="cooling"><b>Cooling</b><span><span class="nt-i">Central AC</span><span class="t-i">AC</span>, mini-splits, rooftop units</span></a>
+    <a class="choice" href="#heating" data-choose="heating" aria-current="true"><b>Heating</b><span class="nm">Furnaces, boilers, water heaters</span></a>
+    <a class="choice" href="#cooling" data-choose="cooling"><b>Cooling</b><span class="nm"><span class="nt-i">Central AC</span><span class="t-i">AC</span>, mini-splits, rooftop units</span></a>
   </div>
   <div class="scene" data-scene aria-hidden="true">
     {seasons.map((s) => (

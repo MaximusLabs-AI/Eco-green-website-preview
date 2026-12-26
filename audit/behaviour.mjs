@@ -47,7 +47,7 @@ async function width(w) {
     const W = document.documentElement.clientWidth
     const out = []
     for (const e of document.querySelectorAll('h1,h2,h3,p,a,button,strong,label,input,select,li')) {
-      if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('.swipe,.skip,.menu-card')) continue
+      if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('.swipe,.grid,.latest,.skip,.menu-card')) continue
       const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect()
       if (q.width && (q.right > W + 1 || q.left < -1)) out.push(`${e.className}:${e.textContent.trim().slice(0, 24)}`)
     }
@@ -153,6 +153,20 @@ async function phone() {
   await jump(p, '.scene'); await p.waitForTimeout(900); await shot(p, 'phone-summer')
   await jump(p, '.reviews'); await p.tap('[data-next="reviews"]'); await p.waitForTimeout(700)
   ok('phone review arrow moves', await p.evaluate(() => document.querySelector('[data-pos] i:nth-child(2)').className === 'on'))
+  const bar = () => p.evaluate(() => { const r = document.querySelector('.call-bar').getBoundingClientRect(); return document.querySelector('.island').classList.contains('show') && Math.abs(r.bottom - innerHeight) < 1 && r.width === innerWidth && document.querySelector('.call-bar a').href === 'tel:+18478582381' })
+  ok('phone: call bar sits at the bottom', await bar())
+  ok('phone: the form asks to choose, with an arrow', await p.evaluate(() => document.querySelector('select[name=for] option').text === 'Choose one' && document.querySelector('.select svg').checkVisibility()))
+  await jump(p, '.house'); await p.waitForTimeout(500); ok('phone: no bar over the house', !(await bar()))
+  ok('phone: the whole house fits under its buttons', await p.evaluate(() => { const r = document.querySelector('.scene').getBoundingClientRect(); return r.top < 250 && r.bottom <= innerHeight }))
+  const row2 = (q) => p.evaluate((s) => Math.round(document.querySelector(s).scrollLeft), q)
+  await jump(p, '.grid', -100); await p.waitForTimeout(500); await shot(p, 'work-phone')
+  await p.tap('[data-next="work"]'); await p.waitForTimeout(700); const one = await row2('.grid'); await p.tap('[data-next="work"]'); await p.waitForTimeout(700); const two = await row2('.grid')
+  ok('phone: work photos move a screen at a time, to the end', one === 332 && two > one && await p.evaluate(() => document.querySelector('[data-next="work"]').disabled), `${one} ${two}`)
+  await p.tap('[data-prev="work"]'); await p.waitForTimeout(700); await p.tap('[data-prev="work"]'); await p.waitForTimeout(700); ok('phone: and back to the start', await row2('.grid') === 0)
+  await jump(p, '.service-heating .rows', -200); await p.waitForTimeout(500); await p.tap('.call-bar a:nth-child(2)'); await p.waitForTimeout(450); await shot(p, 'bar-to-form')
+  ok('phone: Book a visit goes straight to the form, with the service tapped earlier', await p.evaluate(() => { const r = document.querySelector('.estimate').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && !document.querySelector('.island').classList.contains('show') && document.querySelector('select[name=for]').value === 'Central AC' }), JSON.stringify(await p.evaluate(() => [document.querySelector('.estimate').getBoundingClientRect().top, document.querySelector('.island').className, document.querySelector('select[name=for]').value])))
+  const small = await p.evaluate(() => [...document.querySelectorAll('a,button,summary,input,select')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.skip,.dots')).map((e) => [e.textContent.trim().slice(0, 30), e.getBoundingClientRect()]).filter(([, r]) => r.height < 43.5 || r.width < 43.5).map(([t, r]) => `${t} ${Math.round(r.width)}x${Math.round(r.height)}`))
+  ok('phone: everything to tap is at least 44px', !small.length, small.join(' | '))
   await p.tap('.foot-col:nth-child(1) button'); await p.waitForTimeout(400)
   ok('footer group opens', (await p.$$('.foot-col.open')).length === 1)
   ok('no errors on the phone', !p.errs.length, p.errs.join())

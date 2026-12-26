@@ -1,5 +1,5 @@
 ---
-import { img } from '../data'
+import { photo } from '../data'
 const why = ['Satisfaction service guarantee', 'Home protection through our shoe covers and mats', '24/7 availability for all emergency services', 'First-time resolution focused', 'Clear communication and updates on service arrival']
 ---
 <section class="about" id="about">
@@ -11,7 +11,7 @@ const why = ['Satisfaction service guarantee', 'Home protection through our shoe
       <p>At the heart of our business is a strong belief in building lasting relationships with our customers, offering personalized care and trustworthy solutions every step of the way.</p>
     </div>
     <div class="about-van">
-      <img src={img('about-van.webp')} alt="The Eco-Green van parked outside a home" loading="lazy" />
+      <img {...photo('about-van.webp')} alt="The Eco-Green van parked outside a home" loading="lazy" />
       <svg class="d" viewBox="0 0 960 682" aria-hidden="true"><path d="M0 0H890L607 682H0Z" fill="#EDF1F3" /><path d="M890 0H926L643 682H607Z" fill="#11F795" /></svg>
       <p class="equity nd"><span>Absolutely no private <br class="m" />equity here!</span></p>
     </div>

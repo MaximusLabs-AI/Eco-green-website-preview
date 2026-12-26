@@ -28,7 +28,7 @@ import { img, latest, prices, reviews, MAPS, STARS } from '../data'
     ))}
   </div>
   <div class="review-pos" data-pos="reviews" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <ul class="latest">
+  <ul class="latest" data-swipe="latest">
     {latest.map(([name, when, colour, text, more]) => (
       <li>
         <span class="face" style={`background:${colour}`} aria-hidden="true">{name[0]}</span>

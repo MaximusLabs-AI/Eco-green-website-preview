@@ -1,5 +1,5 @@
 ---
-import { img, FACEBOOK } from '../data'
+import { img, photo, FACEBOOK } from '../data'
 const fix = 'Repair and replacement'
 // [name, second line, photo, what the estimate form should say]
 const work: [string, string, string, string][] = [
@@ -27,19 +27,22 @@ const awards = [
     <h2 data-rise>On the job across Chicagoland</h2>
     <p>Rooftop units, condensers and controls, furnaces and water heaters, on homes and commercial buildings.</p>
   </div>
-  <ul class="grid">
+  <ul class="grid" data-swipe="work">
     {work.map(([n, t, pic, ask], i) => (
       <li class={`tile tile-${i + 1}`}><a class:list={{ on: i === 1 }} href="#estimate" data-for={ask}>
-        <span class="tile-pic"><img src={img(`${pic}.webp`)} srcset={i === 4 ? undefined : `${img(`${pic}-s.webp`)} 360w, ${img(`${pic}.webp`)} 800w`} sizes="(max-width: 767.98px) 45vw, (max-width: 1199.98px) 31vw, 316px" alt="" loading="lazy" /></span>
+        <span class="tile-pic"><img {...(i === 4 ? photo(`${pic}.webp`) : { src: img(`${pic}.webp`), srcset: `${img(`${pic}-s.webp`)} 360w, ${img(`${pic}.webp`)} 800w`, sizes: '(max-width: 767.98px) 156px, (max-width: 1199.98px) 31vw, 316px' })} alt="" loading="lazy" /></span>
         <span class="tile-name"><b>{n}</b>{t && <span>{t}</span>}</span>
       </a></li>
     ))}
   </ul>
-  <a class="btn btn-ink" href={FACEBOOK} target="_blank" rel="noopener">See more of our work on Facebook</a>
+  <div class="work-foot">
+    <a class="btn btn-ink" href={FACEBOOK} target="_blank" rel="noopener"><span class="nm-i">See more of our work on Facebook</span><span class="m-i">More on Facebook</span></a>
+    <div class="arrows arrows-line m"><button type="button" data-prev="work" aria-label="Previous photos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-next="work" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+  </div>
 </section>
 
 <section class="awards" id="awards">
-  <img src={img('awards-neon.webp')} alt="EcoGreen’s award plaques under the company’s neon sign" loading="lazy" />
+  <img {...photo('awards-neon.webp')} alt="EcoGreen’s award plaques under the company’s neon sign" loading="lazy" />
   <div class="awards-copy">
     <h2 data-rise>Award-winning HVAC service</h2>
     <p>Recognized by our customers and by American Standard.</p>

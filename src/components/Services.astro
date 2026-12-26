@@ -1,5 +1,5 @@
 ---
-import { img, menus, PHONE, TEL } from '../data'
+import { photo, menus, PHONE, TEL } from '../data'
 const [heating, cooling] = menus
 const blocks = [
   { ...heating, pic: 'service-heating.webp', alt: 'Two boilers EcoGreen installed in a basement', text: 'Furnaces, boilers and water heaters, repaired fast when they quit, installed right when it’s time to replace.', book: 'Book heating service', form: 'Furnace' },
@@ -19,7 +19,7 @@ const night = [['2:30 a.m.', '“Our furnace broke at 2:30 a.m.”'], ['5:30 a.m
   </div>
   {blocks.map((b, n) => (
     <article class={`service service-${b.id}`} id={b.id}>
-      <img src={img(b.pic)} alt={b.alt} loading="lazy" />
+      <img {...photo(b.pic)} alt={b.alt} loading="lazy" />
       {n === 0
         ? <Fragment><svg class="d" viewBox="0 0 980 742" aria-hidden="true"><path d="M348 0H980V742H40Z" fill="#2B363E" /><path d="M312 0H348L40 742H4Z" fill="#11F795" /></svg><svg class="t" viewBox="0 0 568 692" aria-hidden="true"><path d="M168 0H568V692H30Z" fill="#2B363E" /><path d="M142 0H168L30 692H4Z" fill="#11F795" /></svg></Fragment>
         : <Fragment><svg class="d" viewBox="0 0 990 742" aria-hidden="true"><path d="M0 0H948L640 742H0Z" fill="#1A2228" /><path d="M948 0H984L676 742H640Z" fill="#11F795" /></svg><svg class="t" viewBox="0 0 568 692" aria-hidden="true"><path d="M0 0H538L400 692H0Z" fill="#1A2228" /><path d="M538 0H564L426 692H400Z" fill="#11F795" /></svg></Fragment>}
