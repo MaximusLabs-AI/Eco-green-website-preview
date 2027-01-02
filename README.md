@@ -7,6 +7,7 @@ A design preview of the new homepage, built from the approved Paper design. It i
 ## Branches
 
 - `main`: the finished page, which GitHub Pages serves
+  - `design-1` to `design-4`: one homepage design each, opened from the first page
 - `source`: the code it is built from, and the audit
 
 ## Run it (from the `source` branch)
